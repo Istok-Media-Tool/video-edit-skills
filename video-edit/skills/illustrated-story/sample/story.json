@@ -1,0 +1,186 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 25,
+ "duration": 27.0,
+ "video": "assets/bg.mp4",
+ "track": "track.json",
+ "rain": [
+  {
+   "src": "assets/lemon.svg",
+   "from": 0.35,
+   "to": 3.7,
+   "count": 70,
+   "seed": 7,
+   "w": [
+    200,
+    300
+   ],
+   "keep_free": [
+    230,
+    90,
+    860,
+    800
+   ],
+   "pile": 0.2
+  }
+ ],
+ "scenes": [
+  {
+   "id": "city",
+   "from": 11.0,
+   "to": 16.2,
+   "bg": "#141414",
+   "wipe_in": {
+    "src": "assets/wipe.svg",
+    "dur": 0.6
+   },
+   "wipe_out": {
+    "src": "assets/wipe.svg",
+    "dur": 0.6
+   },
+   "camera": [
+    [
+     11.0,
+     1.0,
+     0,
+     0
+    ],
+    [
+     16.2,
+     1.28,
+     0,
+     120
+    ]
+   ],
+   "layers": [
+    {
+     "id": "back",
+     "src": "assets/city_back.svg",
+     "w": 1080,
+     "depth": 0.3
+    },
+    {
+     "id": "mid",
+     "src": "assets/city_mid.svg",
+     "w": 1080,
+     "depth": 0.7
+    },
+    {
+     "id": "cat",
+     "src": "assets/cat.svg",
+     "x": 640,
+     "y": 1130,
+     "w": 230,
+     "depth": 0.7,
+     "hidden": true
+    },
+    {
+     "id": "citta",
+     "src": "assets/sign_citta.svg",
+     "x": 220,
+     "y": 720,
+     "w": 640,
+     "depth": 0.9,
+     "hidden": true,
+     "sway": 1.5
+    },
+    {
+     "id": "curio",
+     "src": "assets/sign_curiosita.svg",
+     "x": 220,
+     "y": 720,
+     "w": 640,
+     "depth": 0.9,
+     "hidden": true,
+     "sway": 1.5
+    },
+    {
+     "id": "front",
+     "src": "assets/city_front.svg",
+     "w": 1080,
+     "depth": 1.15
+    }
+   ],
+   "events": [
+    {
+     "at": 12.25,
+     "id": "citta",
+     "do": "pop"
+    },
+    {
+     "at": 13.75,
+     "id": "citta",
+     "do": "swap",
+     "to": "curio"
+    },
+    {
+     "at": 13.9,
+     "id": "cat",
+     "do": "in",
+     "from": [
+      0,
+      160
+     ]
+    }
+   ]
+  }
+ ],
+ "flyers": [
+  {
+   "id": "bee",
+   "src": "assets/bee.svg",
+   "w": 210,
+   "from": 16.15,
+   "to": 18.8,
+   "flap": 0.07,
+   "path": [
+    [
+     1010,
+     1250
+    ],
+    [
+     820,
+     980
+    ],
+    [
+     600,
+     1120
+    ],
+    [
+     380,
+     900
+    ],
+    [
+     200,
+     1050
+    ],
+    [
+     -160,
+     820
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "lem",
+   "src": "assets/lemon.svg",
+   "from": 21.0,
+   "to": 26.2,
+   "anchor": "face",
+   "dx": 1.05,
+   "dy": 0.4,
+   "size": 1.15,
+   "bob": 7,
+   "swap": [
+    [
+     24.1,
+     "assets/lemon_cut.svg"
+    ]
+   ]
+  }
+ ]
+}

@@ -40,7 +40,7 @@ New versions then download when Claude Code starts. To update by hand:
   `brew install ffmpeg ffmpeg-full rubberband node` and `brew install --cask font-inter`
 - Xcode Command Line Tools: `xcode-select --install`
 - Python 3.9+ with `numpy`, `scipy`, `opencv-python`
-- For the title behind the head, chapter cards and scrapbook: the HyperFrames
+- For the title behind the head, chapter cards, scrapbook and illustrated story: the HyperFrames
   skills and CLI (`npx hyperframes`)
 
 ## Transcription (recommended: an ElevenLabs key)
@@ -78,6 +78,7 @@ Without a key everything still works, only slower, through local
 | `music` | finds tracks, rearranges them so the strongest moments land on your key words, ends on the track's own final chord, mixes under the voice |
 | `chapter-cards` | one planned card system for the parts of the video, with a timeline |
 | `scrapbook` | TikTok "scrapbook" look around the head: cut-out letters, a paper note, marker doodles that follow the head through zooms |
+| `illustrated-story` | one hand-drawn world told with you: drawn scenes wiped in by leaves, signs that pop on your words, a character flying out of the drawing, an object on your palm that follows your hand |
 
 ## Your own style
 
@@ -101,3 +102,4 @@ for one step at a time:
 - "Put the title MODA behind my head"
 - "Add music that hits the punchline"
 - "Make a card for each part"
+- "Make an illustrated story: lemons, a drawn city, a lemon on my palm"
