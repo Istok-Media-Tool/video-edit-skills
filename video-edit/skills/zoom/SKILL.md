@@ -1,6 +1,6 @@
 ---
 name: zoom
-description: Plan zoom together with the user in the plan-editor tool (click-a-word, see the plan-editor skill), then add dynamic punch-in zoom crops to an already-cut talking-head video at content-driven moments, correctly centered on the subject with proper headroom - so cuts between different zoom levels read as an intentional, cinematic camera choice instead of the subject visibly jumping around the frame. Use this skill whenever the user wants "dynamics" or "zoom"/"punch-in" effects added to a video, or asks to center/recenter/fix framing on a talking-head shot - even without naming ffmpeg or any of this explicitly (e.g. "dodaj zum da bude dinamičniji", "glava mi je pomerena u kadru", "nedostaje dinamika u ovom videu"). This is normally applied AFTER a video has already been cut to its final sequence of clips (see the "basic" skill for that step) - don't assume cutting is also wanted just because this skill triggered. Rotation to a different orientation is NOT part of this skill - handle that separately, ad hoc, only when asked.
+description: Plan zoom yourself (plan-editor plan files; the user changes it in the editor after the first render, see the plan-editor skill), then add dynamic punch-in zoom crops to an already-cut talking-head video at content-driven moments, correctly centered on the subject with proper headroom - so cuts between different zoom levels read as an intentional, cinematic camera choice instead of the subject visibly jumping around the frame. Use this skill whenever the user wants "dynamics" or "zoom"/"punch-in" effects added to a video, or asks to center/recenter/fix framing on a talking-head shot - even without naming ffmpeg or any of this explicitly (e.g. "dodaj zum da bude dinamičniji", "glava mi je pomerena u kadru", "nedostaje dinamika u ovom videu"). This is normally applied AFTER a video has already been cut to its final sequence of clips (see the "basic" skill for that step) - don't assume cutting is also wanted just because this skill triggered. Rotation to a different orientation is NOT part of this skill - handle that separately, ad hoc, only when asked.
 ---
 
 > `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
@@ -52,13 +52,13 @@ worth not re-learning from scratch:
    `build_zoom_selections.py` does this automatically. Keep the label
    "1,0x" in the tool; it means "widest, centered".
 
-## Step 1: Plan the zoom TOGETHER in the plan-editor tool
+## Step 1: Plan the zoom (render first, the editor after)
 
 Mandatory for every video: load and follow the **plan-editor** skill
 (`$SKILLS/plan-editor/SKILL.md`). It is the Istok house standard
 click-a-word tool where they decide the zoom with you and, via "Izmeni
-tekst", fix caption text in the same sentences. Never render zoom from a
-plan the user hasn't shaped there.
+tekst", fix caption text in the same sentences. Render your own plan first;
+the editor opens after the first render for the user's changes.
 
 Your job in that step is the starting proposal: build it from the
 content's energy curve - establishing/calm = wide, a twist or punchline

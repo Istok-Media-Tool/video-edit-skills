@@ -152,12 +152,12 @@ to. For each line, you'll typically see one of:
   the Dublovi mode (below).
 - **Multiple complete takes with genuinely different wording** (the speaker
   improvised differently each time) - this is a real content choice, not
-  just a performance one. Present the alternatives to the user explicitly
+  just a performance one. Pick one yourself, but list the alternatives explicitly
   rather than silently picking - they may prefer their own improvised phrase
   over the scripted one, or vice versa.
 
-For both kinds of duplicate takes, the user decides together with you, by
-watching them: the takes go into the plan-editor's **Dublovi** mode (two
+For both kinds of duplicate takes, pick the best one yourself and render
+with it (render first, editor after); the alternatives go into the plan-editor's **Dublovi** mode (two
 takes side by side, left / right, "Ovaj je bolji"), on EVERY video. Don't
 describe takes in chat and don't ask "dubl 1 ili 2" there. Cut with your
 default pick, list every duplicate in `takes_src.json` (plan-editor skill,

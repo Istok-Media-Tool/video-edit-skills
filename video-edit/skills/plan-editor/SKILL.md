@@ -1,6 +1,6 @@
 ---
 name: plan-editor
-description: The STANDARD (Istok house style), complete editing workflow for every talking-head video after the cut - one interactive editor (browser pane, with the video and sound) where the user decides TOGETHER with Claude, word by word, where zoom changes land, fixes caption text, marks B-roll (video or image) from one word to another, and moves each caption screen up or down so it never covers the face; then one command renders the final video from what they sent. Use it EVERY time a video gets zoom/punch-ins, captions or B-roll, before rendering - and whenever the user wants to review or change the plan (e.g. "otvori plan", "otvori editor", "plan zuma", "hajde zajedno da odlučimo zum", "da ispravim titl", "pomeri titl", "titl prekriva lice", "ubaci b roll", "stavi sliku preko", "pomeri close up", "close up ranije / kasnije", "preslušaj", "poslao sam"). Works for any script and any language. Builds on the basic (cut), zoom (crop math) and subtitle (caption style) skills.
+description: The STANDARD (Istok house style), complete editing workflow for every talking-head video after the cut - one interactive editor (browser pane, with the video and sound) where the user decides TOGETHER with Claude, word by word, where zoom changes land, fixes caption text, marks B-roll (video or image) from one word to another, and moves each caption screen up or down so it never covers the face; then one command renders the final video from what they sent. Use it EVERY time a video gets zoom/punch-ins, captions or B-roll (in the istok flow it opens AFTER the first render, with Claude's plan loaded, for changes) - and whenever the user wants to review or change the plan (e.g. "otvori plan", "otvori editor", "plan zuma", "hajde zajedno da odlučimo zum", "da ispravim titl", "pomeri titl", "titl prekriva lice", "ubaci b roll", "stavi sliku preko", "pomeri close up", "close up ranije / kasnije", "preslušaj", "poslao sam"). Works for any script and any language. Builds on the basic (cut), zoom (crop math) and subtitle (caption style) skills.
 ---
 
 > `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
@@ -35,8 +35,11 @@ Every rule here came from the user rejecting something:
   moves the ones over a face / close-up hands; render_from_plan.py runs it
   before every burn and stops if one can't be moved.
 
-Never render zoom, B-roll or captions from a plan the user hasn't seen in
-this editor. Their "Pošalji plan" counts as approval to render.
+**Render first, editor after (user, 2026-12-02).** Claude writes the plan
+files itself (its own zoom, captions, B-roll, takes, music) and renders the
+first version straight away; this editor then opens with that plan loaded
+so the user changes what they want. Their "Pošalji plan" means: render the
+next version from this.
 
 ## The look - Istok house style, keep it
 
@@ -267,8 +270,8 @@ editor/takes` to the server's runtimeArgs.
 If `TAKES_JSON` comes back, `render_from_plan.py` stops on purpose: a
 different take changes that clip's length, words and caption timing. Put
 the chosen take's start/end into cuts.txt, re-cut, redo words.json /
-durations / captions, set `current` to the new pick, and reopen the editor
-before rendering zoom/captions.
+durations / captions, set `current` to the new pick, and render the next
+version.
 
 ## Close-up - moving inserts earlier / later
 
@@ -402,7 +405,7 @@ source, cuts, positions, pre_filter, ass, words, durations - the files from
    "OK - nothing found" (basic skill, "Check every render").
 
 If the user describes a change in chat instead, edit the files (or the
-reply) and reopen the editor so they see it before rendering.
+reply) and render the next version.
 
 ## Files
 
