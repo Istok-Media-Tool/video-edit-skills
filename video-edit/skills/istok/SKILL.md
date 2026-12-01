@@ -34,7 +34,7 @@ why), so the person knows what to look at.
 ## Before starting
 
 1. Inputs: the raw recording, and the script if there is one (without a
-   script, basic cuts the retakes by the transcript and shows the plan).
+   script, basic cuts the retakes by the transcript).
    Ask only for what is missing. Note B-roll / photos / music the person
    already gave.
 2. First time on this machine, or a "not found": run the basic skill's
@@ -55,20 +55,20 @@ why), so the person knows what to look at.
 | 3 | Head position per clip, the wide 1.0× frame, a zoom proposal on content words, objects the speaker shows kept whole | **zoom** | pos.json, plan.json, zcrops / wide |
 | 4 | First render of the cut, its word times and clip durations | **zoom** (`word_times.py`) | render, words.json |
 | 5 | Phrase captions: hook card, body cards, ONE emphasis term, line breaks where a person pauses | **subtitle** | captions.ass |
-| 6 | Title behind the head: propose the hook (big number / word + 1-2 lines) from the first sentence, shown in the Naslov mode | **title-behind** (plan) | title text |
-| 7 | Music places: propose 1-2 poenta, 1-2 promena, 2-5 naglasak on the story | **music** step 0 | accents (proposed) |
+| 6 | Title behind the head: write the hook (big number / word + 1-2 lines) from the first sentence; it goes into the plan's Naslov, changeable in the editor after the render | **title-behind** (plan) | title text |
+| 7 | Music places: set 1-2 poenta, 1-2 promena, 2-5 naglasak on the story | **music** step 0 | accents |
 | 8 | Music: Epidemic Sound search, map, rank (closure counts), arrange the top 3, verify each; Claude takes the best-ranked one (B and C stay ready for the editor) | **music** steps 1-5 | music.json, arr_*.wav |
 | 9 | Graphics: if the video moves through eras / steps / topics, chapter cards **or** scrapbook; if its topic has one thing that can be drawn (a fruit, a city, a tool), an illustrated story. One graphic look per video; otherwise set aside and say why | **chapter-cards** / **scrapbook** / **illustrated-story** | parts.json or story beats |
 | 10 | Write the whole plan (the same plan files the editor uses: zoom, captions text + position, B-roll, Naslov, Close-up, chosen takes, Muzika) - no editor round yet | **plan-editor** (plan files) | plan_reply.txt (Claude's) |
 | 11 | (after the editor only) If the person moved the music places: re-rank / re-arrange and render the next version | **music** | new arrangement |
 | 12 | Render the plan: zoom, B-roll, overlays, captions off faces; look at the check sheet | **plan-editor** (`render_from_plan.py`) | out_vN.mp4, sheet.jpg |
-| 13 | Title behind the head on the wide first clip (captions that repeat it dropped), then cards / scrapbook / illustrated story if agreed | **title-behind**, **chapter-cards** / **scrapbook** / **illustrated-story** | graphics composite |
+| 13 | Title behind the head on the wide first clip (captions that repeat it dropped), then cards / scrapbook / illustrated story if step 9 chose one | **title-behind**, **chapter-cards** / **scrapbook** / **illustrated-story** | graphics composite |
 | 14 | Sound effects where the music has nothing, then the mix: bed under the voice, closure on the final chord, Broadcast master, -14 LUFS | **music** steps 7-8 | mixed master |
 | 15 | `check_video.py` on the final (cuts, edges, captions) until "OK - nothing found"; share copy; send | **basic** | `<name>_vN.mp4`, `_share.mp4` |
 
 Steps 1-15 run through without stopping for approval. After delivery the
 plan-editor opens with Claude's plan and every alternative loaded (other
-takes, music B / C, the proposed zoom changes) - the person changes what
+takes, music B / C) - the person changes what
 they want there, sends it, and steps 12-15 run again (new version, `_v2`).
 
 ## Rules that hold across the steps
@@ -93,7 +93,8 @@ they want there, sends it, and steps 12-15 run again (new version, `_v2`).
 
 Send the final with SendUserFile (`display: render`), open the plan-editor
 with the plan behind it for changes, and say in a few lines what each skill
-did on this video - including every choice Claude made alone (which take of
-each repeated sentence, which track and why it won) (cut from X to Y, N zoom changes, title,
-track and where it hits, cards or why none), plus anything set aside.
+did on this video: cut from X to Y, N zoom changes, the title, the track
+and where it hits, cards / graphics or why none. Name every choice Claude
+made alone (which take of each repeated sentence, which track and why it
+won) and anything set aside.
 Keep every version in the work folder.
