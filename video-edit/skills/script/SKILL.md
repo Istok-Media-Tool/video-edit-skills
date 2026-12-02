@@ -1,6 +1,6 @@
 ---
 name: script
-description: Write the script (scenario) for a talking-head reel or lesson in the Istok house style, so it is never slop - research the topic for microhooks (twists, the common belief to flip) AND for unusual visual material (real objects to hold, things to do on camera, visual proofs like documents / archive photos / the real book, physical metaphors for abstract ideas), make the two lists, then build the scenario from them - the Yellow Bird method: hook in the first sentence with the object in hand, a microhook and something new to look at about every 10 s, a twist where the audience is led one way and the story turns, an ending that pays off a prop. Checks the gaps and hands over the scenario (words + [directions]), the props list, the edit hints and, when asked, a storyboard page with a photorealistic frame per shot (the presenter with the real props). Use whenever the user wants to write a script / scenario / text for a reel or a video, or has an idea, a story, an article, a post or a book and wants it turned into a reel, e.g. "napiši scenario", "napravi skriptu", "scenario za reel", "imam ideju za video", "pretvori ovu priču u reel", "od ovog posta napravi reel", "nađi mikrohukove", "nađi predmete / rekvizite za video", "vizuelni dokazi", "napravi storyboard", "storyboard za scenario", "yellow bird", "write a script", "turn this story into a reel".
+description: Write the script (scenario) for a talking-head reel or lesson in the Istok house style, so it is never slop - research the topic for microhooks (twists, the common belief to flip) AND for unusual visual material (real objects to hold, things to do on camera, visual proofs like documents / archive photos / the real book, physical metaphors for abstract ideas), make the two lists, then build the scenario from them - the Yellow Bird method: hook in the first sentence with the object in hand, a microhook and something new to look at about every 10 s, a twist where the audience is led one way and the story turns, an ending that pays off a prop. Checks the gaps and hands over the scenario (words + [directions]), the props list, the edit hints and, when asked, hands it to the storyboard skill for the frames and the shooting plan. Use whenever the user wants to write a script / scenario / text for a reel or a video, or has an idea, a story, an article, a post or a book and wants it turned into a reel, e.g. "napiši scenario", "napravi skriptu", "scenario za reel", "imam ideju za video", "pretvori ovu priču u reel", "od ovog posta napravi reel", "nađi mikrohukove", "nađi predmete / rekvizite za video", "vizuelni dokazi", "yellow bird", "write a script", "turn this story into a reel".
 ---
 
 > `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
@@ -202,105 +202,17 @@ Fix and re-run until it prints OK.
 - Could this script be made by anyone with stock footage? If yes, it is
   slop - go back to list C.
 
-## Step 4 - storyboard (when asked, or when the shoot needs planning)
+## Step 4 - storyboard and shooting plan -> the storyboard skill
 
-Turn the checked scenario into 10-14 frames: one per key shot - every
-`[V: ...]` and the twist get their own frame; a stretch of talking head
-shares a frame with the line around it. For each frame write: time (from
-the checker's timeline), shot type (ECU / CU / MCU / MS / top-down /
-location / split screen), what is filmed, the spoken line, the hooks, and
-what is needed.
-
-**Frames - photorealistic by default (user, 2026-12-02: "ne mora da bude
-crtež... neka bude realna osoba i realni predmeti").** Every frame is a
-photo-like still of a real person with the real objects in a real room, so
-the board shows exactly what will be filmed. ElevenLabs creative image tools,
-ONE flow for all frames:
-1. **Reference portrait first.** The presenter's own photo if the person gives
-   one (`creative_upload_flow_reference` / an asset node), otherwise generate
-   one: a vertical photo of a generic presenter at the planned set (desk,
-   window light, plants, books), described in detail (age, hair, clothes) -
-   tell the person it is a stand-in.
-2. **One node per frame**, `creative_add_flow_node` with
-   `model_id: gemini-nano-banana-2.1`,
-   `model_parameters {"aspect_ratio": "9:16", "resolution": "1K"}` and
-   `connect_from` the reference node into its `images` port, so the same
-   face, clothes and room carry through. (`creative_generate_image` has no
-   aspect setting and returns 16:9 - don't use it for frames.)
-3. **Prompt:** `Photorealistic vertical 9:16 phone-camera still for a
-   talking-head reel. The same man as in the reference image (same face,
-   hair, black t-shirt), same room.` + the shot: framing (ECU of hands,
-   top-down on the table, MCU...), the exact objects and what the hands do,
-   natural window light, `no readable text`. Locations (a kiosk, a shop)
-   keep the same person.
-4. **Price:** ~305 credits a frame with the reference wired in (12 frames
-   ~3,700 credits, ~$0.75). `gemini-3-pro-image` is ~1,200 a frame - only if
-   Nano Banana loses the face. Price with `estimate_only`, tell the person
-   the total, then `creative_run_flow_nodes` with all frame ids,
-   `generations_count: 1`.
-5. Check with `creative_get_generations` (max 4 ids per call): same person,
-   right objects, no hands with extra fingers. Newspapers and labels come out
-   as gibberish - fine for a storyboard, say so. Never retry by calling again
-   (it charges twice); redo only a wrong frame with a corrected prompt.
-
-**Sketch style (only when the person asks for drawings):** same flow, prompt
-prefix `Film storyboard frame, loose pencil sketch with soft grey wash on
-white paper, tall vertical portrait frame (9:16) with a thin black border,
-no text, no letters.` `storyboard.py` crops a drawn 9:16 frame out of a wide
-canvas; portrait images are never cropped.
-
-**Page - a comic strip (user, 2026-12-02: "da izgleda pregledno, kao u
-stripu"; a light-watercolour version was tried and the user went back to
-the comic look - `--style watercolor` only if asked).** Write `shots.json` (format at the top of
-`<this skill>/scripts/storyboard.py`: title, a short `page_title`, subtitle
-and UI labels in the person's language; per frame `part`, t, shot, what,
-line, hooks, props, image = the full_res_url or a local file) and run
-`python3 <this skill>/scripts/storyboard.py shots.json`. The frames run as
-one comic page: thick panel borders, a yellow caption box with the number
-and time, the shot type on the image, the spoken line in a speech bubble
-under it, the hooks as coloured chips (W green, V orange, twist pink, on
-screen blue), the twist panel with a pink border and a burst. Give every
-frame a `part` (hook, the official story, the twist, payoff, ending - 4-6
-parts): the first frame of each part gets a yellow caption "II The official story",
-so the story's shape is visible at a glance. Sticky tabs on top jump to the
-strip, the scenario, the lists and the prep notes; the lists are collapsible
-boxes. Images are embedded, light and dark both work, two panels per row on a
-phone. `--artifact` writes it ready to publish as a claude.ai Artifact. Look
-at the page (desktop and phone width) before sending.
-
-**Shooting plan (user, 2026-12-02: "napravi plan snimanja i kadrova"),
-always with a storyboard:** group the frames by CAMERA SETUP, not by time,
-so the person films everything from one camera position before moving it.
-The usual four for a talking-head reel with props:
-- **A - front, talking to camera:** the WHOLE scenario in 2-3 full passes
-  (the basic skill picks the takes), MS framed at eye level in 4K so the zoom
-  skill can punch in; every prop in hand at the moment it is named; props laid
-  out of frame in the order they appear; 3 s of silence at the end for the
-  music ending.
-- **B - close inserts low on the table:** CU / ECU of the hand actions,
-  50/60 fps, same light; record real sounds (a slap, paper) - no generic SFX.
-  A swap (flowers -> doll) = the same framing shot twice.
-- **C - top-down:** cutting, measuring, laying things side by side; soft
-  light with no hand shadow.
-- **D - location** (kiosk, shop, street): ask permission, lav mic, the same
-  clothes, plus 10 s of the place without the person.
-Per setup: name, time, frames (numbers), Kamera / Svetlo / Zvuk, what to do
-(numbered, with the frame number), props. Then the order of the day (A first
-in the best window light, B right after without touching the light, C, D
-in the afternoon), the on-screen material that is made in the edit and not
-filmed (archive photos with their time, quote cards; check the rights), and a
-checklist before the shoot (print, buy, batteries, same shirt). Put it in
-`shots.json` as `"shoot"` (format at the top of `storyboard.py`); the page
-shows it right after the strip, with small thumbnails linking to the frames.
-
-**One review page (default when handing over a storyboard):** put the idea /
-brand idea / twist and the three lists in `sections_before`, the props
-list, edit hints and sources in `sections_after`, and run with
-`--scenario <topic>_scenario.md`. The page then reads top to bottom: the
-comic strip first (the main thing), the shooting plan, the full scenario (spoken lines, the
-[W] [T] [V] [ON SCREEN] tags in colour), then the idea and lists A / B / C,
-then props, edit notes and sources - the person reviews everything in one
-place.
+When the person asks for a storyboard, a shot list or a shooting plan, or the
+shoot needs planning (props, a location, several camera positions), hand the
+checked scenario to the **storyboard** skill. It cuts the scenario into
+10-14 frames (every `[V:]` and the twist get one), makes a photorealistic
+frame of the person themselves (from one photo of them where they film) with
+the real props, groups the frames by camera setup into a shooting plan, and
+builds one review page: the comic strip, the plan, this scenario with its
+tags in colour, and the three lists from Step 1 (pass them as
+`sections_before`, the props / edit notes / sources as `sections_after`).
 
 ## Step 5 - hand over
 

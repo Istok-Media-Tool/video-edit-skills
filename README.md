@@ -71,6 +71,7 @@ Without a key everything still works, only slower, through local
 |---|---|
 | `istok` | **the whole edit in one go** - say "apply the istok skill" (or "primeni istok skill") and Claude runs every skill below in order and renders the whole video with its own choices; then the editor opens so you change what you want and it renders again |
 | `script` | writes the script before you film (the Yellow Bird method): researches the story for twists and for unusual objects, props and visual proofs, gives you the lists, then builds a scenario with a microhook about every 10 s, a twist and a props list, and checks the gaps |
+| `storyboard` | plans the shoot from any script: 10-14 frames of YOU (from one photo of you where you film) with the real props, as a comic strip with the spoken line in speech bubbles; a shooting plan grouped by camera setup (front, close inserts, top-down, location) with camera / light / sound; the order of the day and a tick-off checklist that works on the phone and prints. Works with an image tool (ElevenLabs, fal) or without one |
 | `basic` | cuts a raw take by the script (transcription + silence detection), picks the best take of every repeated line, tight pacing, checks every render |
 | `plan-editor` | interactive editor in the browser: zoom by word, caption fixes, B-roll, close-up sliders, takes side by side, title, music places |
 | `zoom` | content-driven punch-in zoom, centred on the face, never cutting off what you show |
@@ -96,7 +97,7 @@ The plan editor is in English. For Serbian, put `{"ui_language": "sr"}` in
 Just talk to Claude, in any language. The fastest way: give it the raw
 video and the script and say **"apply the istok skill"** - it does the
 whole edit and sends you the video, then opens the editor for your changes.
-No video yet? Say **"write a script"** with your idea or story. Or ask
+No video yet? Say **"write a script"** with your idea or story, then **"make a storyboard"** for the frames and the shooting plan (or just the storyboard for a script you already have). Or ask
 for one step at a time:
 
 - "I recorded the video in one take, cut it by the script" (attach the video and script)

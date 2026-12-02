@@ -48,6 +48,11 @@ Optional, to make ONE review page with everything:
 Order of the page: header, the comic strip (the main thing), the shooting plan, the
 scenario, then the lists and the prep notes as collapsible boxes.
 
+A shot with no "image" (no image tool) shows its shot type and what is filmed on a blank
+panel; add "image" later (a URL or one's own test photo) and run again.
+The checklist ("shoot.check") has tick boxes that stay ticked on that device; printing
+opens every box and lays the strip out four panels a row.
+
 Each image is downloaded (if a URL), saved to frames/NN.jpg next to shots.json and
 embedded, so the page is one self-contained file. A WIDE image is cropped to a drawn
 9:16 frame if it has one (sketch models often draw a portrait frame on a 16:9 canvas);
@@ -111,12 +116,12 @@ ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII
 panels, part_n, cur_part = [], 0, object()
 for i, s in enumerate(spec["shots"], 1):
     p = FR / f"{i:02d}.jpg"
-    if not p.exists():
+    if not p.exists() and s.get("image"):
         im = s["image"]
         raw = urllib.request.urlopen(im).read() if im.startswith("http") else pathlib.Path(im).read_bytes()
         img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
         cv2.imwrite(str(p), crop(img), [cv2.IMWRITE_JPEG_QUALITY, 85])
-    b64 = base64.b64encode(p.read_bytes()).decode()
+    b64 = base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
     hooks = str(s.get("hooks", ""))
     twist = hooks.strip().upper().startswith("T:")
     burst = f'<span class="burst">{esc(TAGL["T"])}!</span>' if twist else ""
@@ -131,7 +136,7 @@ for i, s in enumerate(spec["shots"], 1):
     if not any(x.get("part") for x in spec["shots"]): pc = ""
     wash = (part_n - 1) % 6 if part_n else i % 6
     panels.append(f'''<figure class="panel c{wash} m{i % 4}{" twist" if twist else ""}" id="k{i:02d}">{pc}
-<div class="frame"><img src="data:image/jpeg;base64,{b64}" alt="{i:02d} {esc(s.get("what", ""))}" loading="lazy">
+{f'<div class="frame"><img src="data:image/jpeg;base64,{b64}" alt="{i:02d} {esc(s.get("what", ""))}" loading="lazy">' if b64 else f'<div class="frame noimg"><span class="big">{esc(s.get("shot", ""))}</span><span class="sm">{esc(s.get("what", ""))}</span>'}
 <span class="cap"><b>{i:02d}</b> {esc(s.get("t", ""))}</span><span class="shot">{esc(s.get("shot", ""))}</span>{burst}</div>
 <blockquote class="bubble">{esc(s.get("line", ""))}</blockquote>
 <figcaption><p class="what">{esc(s.get("what", ""))}</p><div class="chips">{chips(hooks)}</div>{props}</figcaption></figure>''')
@@ -139,6 +144,7 @@ strip = f'<div class="row"><div class="panels">{"".join(panels)}</div></div>'
 rows = [1]
 
 def thumb(n):
+    if not (FR / f"{n:02d}.jpg").exists(): return ""
     im = cv2.imread(str(FR / f"{n:02d}.jpg"))
     h, w = im.shape[:2]; tw = 120
     im = cv2.resize(im, (tw, int(h * tw / w)), interpolation=cv2.INTER_AREA)
@@ -148,8 +154,8 @@ def shoot_html(sh):
     if not sh: return ""
     cards = []
     for st in sh.get("setups", []):
-        th = "".join(f'<a class="th" href="#k{n:02d}"><img src="data:image/jpeg;base64,{thumb(n)}" alt="{n:02d}"><span>{n:02d}</span></a>'
-                     for n in st.get("frames", []))
+        th = "".join((f'<a class="th" href="#k{n:02d}"><img src="data:image/jpeg;base64,{thumb(n)}" alt="{n:02d}"><span>{n:02d}</span></a>'
+                      if thumb(n) else f'<a class="th noimg" href="#k{n:02d}"><span>{n:02d}</span></a>') for n in st.get("frames", []))
         meta = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in st.get("meta", {}).items())
         dos = "".join(f"<li>{esc(x)}</li>" for x in st.get("do", []))
         props = "".join(f'<span class="chip">{esc(x)}</span>' for x in st.get("props", []))
@@ -158,13 +164,16 @@ def shoot_html(sh):
                      f'<h3>{esc(st["name"])}</h3><span class="time">{esc(st.get("time", ""))}</span></div>'
                      f'<div class="thumbs">{th}</div><dl class="meta">{meta}</dl><ol class="do">{dos}</ol>{pr}</article>')
     day = "".join(f'<li><a href="#set{esc(d[0])}" class="badge sm">{esc(d[0])}</a> {esc(d[1])}</li>' for d in sh.get("day", []))
-    def lst(k, ttl):
+    def lst(k, ttl, ticks=False):
         if not sh.get(k): return ""
+        if ticks:
+            lis = "".join(f'<li><label><input type="checkbox" data-k="{k}{j}"><span>{esc(x)}</span></label></li>' for j, x in enumerate(sh[k]))
+            return f'<details class="box" open><summary>{esc(ttl)}<span class="cnt">{len(sh[k])}</span></summary><ul class="ticks">{lis}</ul></details>'
         lis = "".join(f"<li>{esc(x)}</li>" for x in sh[k])
         return f'<details class="box" open><summary>{esc(ttl)}<span class="cnt">{len(sh[k])}</span></summary><ul>{lis}</ul></details>'
     dayh = f'<ol class="day">{day}</ol>' if day else ""
     return (f'<p class="intro">{esc(sh.get("intro", ""))}</p>{dayh}<div class="setups">{"".join(cards)}</div>'
-            f'<div class="cols">{lst("post", L.get("post", "In the edit, not filmed"))}{lst("check", L.get("check", "Before the shoot"))}</div>')
+            f'<div class="cols">{lst("post", L.get("post", "In the edit, not filmed"))}{lst("check", L.get("check", "Before the shoot"), True)}</div>')
 
 shoot = shoot_html(spec.get("shoot"))
 
@@ -383,6 +392,20 @@ footer{height:40px}
 CSS_WATER = CSS_WATER.replace("PAPER", PAPER)
 for k, m in enumerate(MASKS): CSS_WATER = CSS_WATER.replace(f"M{k}", m)
 SHOOT_CSS = """
+.frame.noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:44px 14px 40px;text-align:center;
+background:var(--page);background-image:repeating-linear-gradient(135deg,transparent 0 11px,rgba(128,120,110,.10) 11px 12px);color:var(--ink)}
+.noimg .big{font-family:Bangers,Caveat,Impact,sans-serif;font-size:30px;letter-spacing:.04em;line-height:1}
+.noimg .sm{font-size:13px;color:var(--mute);max-width:24ch}
+.noimg .shot{display:none}
+.th.noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;background:var(--page);font-size:10px;color:var(--mute)}
+.ticks{list-style:none;padding:12px 18px 14px 16px!important}
+.ticks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ticks input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.ticks input:checked+span{text-decoration:line-through;color:var(--mute)}
+@media print{nav,.legend{display:none}body{background:#fff!important;color:#000}
+.row,.setup,.box{box-shadow:none!important}.panels{grid-template-columns:repeat(4,1fr)!important}
+.panel,.setup,.box{break-inside:avoid}section.anchor{break-before:auto}.burst{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cap,.chip,.partcap,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .intro{max-width:80ch;margin:0 0 12px}
 .day{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 18px}
 .day li{display:flex;align-items:center;gap:8px;font-size:14px}
@@ -418,6 +441,19 @@ body = f'''<header class="wrap"><h1>{title}</h1><p class="sub">{sub}</p><div cla
 </main><footer></footer>'''
 head = (f'<title>{ptitle}</title><meta name="claude:viewport-fit-sides" content="cover">'
         f'{fonts}<style>{css}</style>')
+TICK_JS = """<script>
+(function(){
+  var key="sb:"+document.title;
+  var st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+  document.querySelectorAll(".ticks input").forEach(function(c){
+    if(st[c.dataset.k])c.checked=true;
+    c.addEventListener("change",function(){st[c.dataset.k]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}});
+  });
+  window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+})();
+</script>
+"""
+body += TICK_JS
 if a.artifact:
     page = head + "\n" + body
 else:
