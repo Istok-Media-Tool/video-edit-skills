@@ -40,6 +40,7 @@ hair, clothes, a desk by a window) and say plainly that it is a stand-in.
 ## Step 3 - the frames (only with an image tool; price first)
 
 Look at which image tools this session has and use the first that fits:
+ElevenLabs, then fal as the backup, then none.
 
 **ElevenLabs creative (`creative_*` tools)** - one flow for all frames:
 1. The reference: their photo with `creative_upload_flow_reference` (or an
@@ -58,10 +59,28 @@ Look at which image tools this session has and use the first that fits:
    same person, right objects, no extra fingers. Never retry by calling
    again (it charges twice); redo only a wrong frame, with a better prompt.
 
-**fal (`mcp__fal__*`) or another image tool:** an image-edit model that takes
-a reference image and a 9:16 aspect (ask `recommend_model` for "edit with a
-reference photo, keep the same person, vertical 9:16"), the same prompts,
-price first the same way.
+**fal (`mcp__fal__*`) - the backup**, when there are no ElevenLabs tools, or
+ElevenLabs runs out of credits (`quota_exceeded`, even mid-run: frames already
+made stay, the failed ones were not charged) - do only the missing frames:
+1. The reference needs a public URL: their photo via `mcp__fal__upload_file`
+   (or `request_upload`), or, if part of the board is done, the URL of a
+   finished frame of the same person (it carries face, clothes and room just
+   as well).
+2. Model `fal-ai/nano-banana-pro/edit` (`recommend_model` with operation
+   `image-edit`, preservation `identity`, aspect 9:16 confirms it; copy the
+   endpoint exactly). Input: `prompt`, `image_urls: [<reference>]`,
+   `aspect_ratio: "9:16"`, `resolution: "1K"`, `output_format: "jpeg"`.
+3. Price: ~$0.15 a frame (~$1.80 for 12); tell the person before running.
+4. One `submit_jobs` call with all frames (up to 8 per call), each with its
+   own `index` = frame number and a `submission_key`; then `wait_for_jobs`
+   with the returned handles (~15-30 s). Never resubmit to check a job.
+5. Download every result next to `shots.json` (`fal/02.jpg`...) and set
+   `"image": "fal/02.jpg"` (a path relative to `shots.json`): fal URLs
+   expire, local files don't. Look at the frames before building the page.
+Say in the subtitle which frames came from which tool.
+
+**Another image tool:** an image-edit model that takes a reference image and a
+9:16 aspect, the same prompts, price first the same way.
 
 **No image tool:** skip the images. The page still works - each panel shows
 the shot type and what is filmed on a blank frame - and say they can drop

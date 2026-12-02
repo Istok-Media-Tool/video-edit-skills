@@ -118,7 +118,7 @@ for i, s in enumerate(spec["shots"], 1):
     p = FR / f"{i:02d}.jpg"
     if not p.exists() and s.get("image"):
         im = s["image"]
-        raw = urllib.request.urlopen(im).read() if im.startswith("http") else pathlib.Path(im).read_bytes()
+        raw = urllib.request.urlopen(im).read() if im.startswith("http") else (src.parent / pathlib.Path(im).expanduser()).read_bytes()
         img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
         cv2.imwrite(str(p), crop(img), [cv2.IMWRITE_JPEG_QUALITY, 85])
     b64 = base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
