@@ -22,7 +22,7 @@ shots.json:
 each part gets a yellow comic caption box ("II Zvanična priča") above it. All frames run
 in one continuous strip, like a comic page.
 "hooks" is split on " · "; each piece becomes a coloured chip by its prefix
-(W: written microhook, V: visual, T: twist, SC: on screen). A shot whose "hooks"
+(W: written microhook, V: visual, PR: proof, T: twist, SC: on screen, G: graphic). A shot whose "hooks"
 starts with "T:" (the twist) gets an accent border and a burst label.
 
 Optional, to make ONE review page with everything:
@@ -76,10 +76,11 @@ L = spec.get("labels", {})
 needs = L.get("needs", "Needs")
 esc = lambda x: html.escape(str(x))
 
-TAGL = {"W": "W", "T": "TWIST", "V": "V", "ON SCREEN": "ON SCREEN"}
+TAGL = {"W": "W", "T": "TWIST", "V": "V", "PROOF": "PROOF", "ON SCREEN": "ON SCREEN", "G": "GRAPHIC"}
 TAGL.update(L.get("tags", {}))
 TAG = {"W": ("w", TAGL["W"]), "T": ("tw", TAGL["T"]), "V": ("v", TAGL["V"]),
-       "ON SCREEN": ("sc", TAGL["ON SCREEN"]), "SC": ("sc", TAGL["ON SCREEN"])}
+       "PROOF": ("v", TAGL["PROOF"]), "PR": ("v", TAGL["PROOF"]),
+       "ON SCREEN": ("sc", TAGL["ON SCREEN"]), "SC": ("sc", TAGL["ON SCREEN"]), "G": ("sc", TAGL["G"])}
 
 def crop(img):
     H, W = img.shape[:2]
@@ -102,7 +103,7 @@ def crop(img):
 def chips(hooks):
     outp = []
     for piece in [p.strip() for p in hooks.split("·") if p.strip()]:
-        m = re.match(r"(?i)^(W|T|V|SC|ON SCREEN)\s*:\s*(.*)$", piece)
+        m = re.match(r"(?i)^(W|T|V|PR|PROOF|SC|ON SCREEN|G)\s*:\s*(.*)$", piece)
         if m:
             cls, lab = TAG[m.group(1).upper()]
             txt = m.group(2)
@@ -193,7 +194,7 @@ def scenario_html(path):
         if not raw.strip(): continue
         def tag(m):
             t = m.group(1).strip()
-            mm = re.match(r"(?i)^(W|T|V|ON SCREEN)\s*:\s*(.*)$", t)
+            mm = re.match(r"(?i)^(W|T|V|PROOF|ON SCREEN|G)\s*:\s*(.*)$", t)
             if mm:
                 cls, lab = TAG[mm.group(1).upper()]
                 return f'<span class="chip {cls}"><b>{esc(lab)}</b> {esc(mm.group(2))}</span>'

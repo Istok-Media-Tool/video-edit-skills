@@ -14,20 +14,25 @@ their language too.
 ## Step 1 - the script and the frames
 
 Take whatever they have: a scenario from the **script** skill (with `[W:]`
-`[T:]` `[V:]` `[ON SCREEN:]` `[You ...]` tags), a plain text, a transcript, or
+`[T:]` `[V:]` `[PROOF:]` `[ON SCREEN:]` `[G:]` `[SHOT:]` `[SOUND:]` `[You ...]`
+tags), a plain text, a transcript, or
 an idea in a few lines (then write the spoken lines first, short, and show
 them). Estimate the time of every line at ~2.9 words a second (the script
 skill's `script_check.py` gives a timeline for a tagged scenario).
 
 Cut it into **10-14 frames**: one per thing that is shown or done - every
-object in the hands, every action, every on-screen proof, the twist - and a
+object in the hands, every action, every proof (a printed page held, a video
+on a phone shown into the camera), the twist - `[SHOT:]` sets the framing,
+`[G:]` is a watercolour graphic drawn into the frame's notes - and a
 stretch of plain talking shares a frame with the line around it. For a plain
 text with no directions, find them yourself: what can the person hold, do or
-show at this line? Prefer a real object in the hands to a graphic. For every
+show or prove at this line? Prefer a real object in the hands to a graphic,
+and a proof printed or shown on a phone into the camera to one pasted on
+screen (the script skill's ladder). For every
 frame: `t` (time), `part` (4-6 story parts: hook, setup, the twist, payoff,
 ending), `shot` (ECU / CU / MCU / MS / top-down / location / split screen),
 `what` is filmed, `line` (the spoken words), `hooks` (`W:` written microhook,
-`V:` visual, `T:` twist, `SC:` on screen), `props`.
+`V:` visual, `PR:` proof, `T:` twist, `SC:` on screen), `props`.
 
 ## Step 2 - the person's photo
 
