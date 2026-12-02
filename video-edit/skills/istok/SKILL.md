@@ -33,6 +33,9 @@ why), so the person knows what to look at.
 
 ## Before starting
 
+0. Nothing filmed yet, only an idea or a story? Write the script first
+   with the **script** skill (Yellow Bird method); its `.spoken.txt` is
+   the script for step 1 and its props list goes to the shoot.
 1. Inputs: the raw recording, and the script if there is one (without a
    script, basic cuts the retakes by the transcript).
    Ask only for what is missing. Note B-roll / photos / music the person
