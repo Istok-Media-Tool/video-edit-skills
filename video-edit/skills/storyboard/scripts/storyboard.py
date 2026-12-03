@@ -7,19 +7,18 @@ shots.json:
 {
   "title": "Barbie was Lilli: storyboard",
   "page_title": "Barbie Was Lilli",            (optional; short <title>, 2-4 words)
-  "subtitle": "12 kadrova · ~99 s",          (optional; in the person's language)
-  "labels": {"needs": "Potrebno", "scenario": "Scenario", "storyboard": "Storyboard",
-             "lists": "Liste", "prep": "Priprema",
-             "tags": {"T": "OBRT", "ON SCREEN": "NA EKRANU"}},   (optional; UI words in the person's language)
+  "subtitle": "12 frames · ~99 s",          (optional; English)
+  "labels": {"storyboard": "Strip, 12 frames"},   (optional; the page is always in English,
+             the defaults are English - only rename a tab or box if needed)
   "shots": [
-    {"part": "Huk", "t": "0:00", "shot": "ECU - hand", "what": "Barbie slides out of the tube",
+    {"part": "Hook", "t": "0:00", "shot": "ECU - hand", "what": "Barbie slides out of the tube",
      "line": "Before Barbie was a toy ...", "hooks": "W: hook · V: doll from tube",
      "props": "Barbie, clear tube", "image": "<https url or local path>"},
     ...
   ]
 }
 "part" (optional) names the story part - hook, setup, twist, payoff; the first frame of
-each part gets a yellow comic caption box ("II Zvanična priča") above it. All frames run
+each part gets a yellow comic caption box ("II The official story") above it. All frames run
 in one continuous strip, like a comic page.
 "hooks" is split on " · "; each piece becomes a coloured chip by its prefix
 (W: written microhook, V: visual, PR: proof, T: twist, SC: on screen, G: graphic). A shot whose "hooks"
@@ -40,7 +39,7 @@ Optional, to make ONE review page with everything:
 
   "shoot": {...}                    the shooting plan, shown right after the strip:
                                    {"intro": str, "setups": [{"id": "A", "name", "time",
-                                   "frames": [2, 4], "meta": {"Kamera": .., "Svetlo": .., "Zvuk": ..},
+                                   "frames": [2, 4], "meta": {"Camera": .., "Light": .., "Sound": ..},
                                    "do": [..], "props": [..]}], "day": [["A", "morning"], ..],
                                    "post": [on-screen material made in the edit], "check": [checklist]}
                                    labels.shoot / labels.post / labels.check name the tab and boxes.
@@ -117,7 +116,9 @@ ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII
 panels, part_n, cur_part = [], 0, object()
 for i, s in enumerate(spec["shots"], 1):
     p = FR / f"{i:02d}.jpg"
-    if not p.exists() and s.get("image"):
+    srcf = FR / f"{i:02d}.src"   # which image the cached frame came from; a new image rebuilds it
+    if s.get("image") and (not p.exists() or not srcf.exists() or srcf.read_text() != s["image"]):
+        srcf.write_text(s["image"])
         im = s["image"]
         raw = urllib.request.urlopen(im).read() if im.startswith("http") else (src.parent / pathlib.Path(im).expanduser()).read_bytes()
         img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)

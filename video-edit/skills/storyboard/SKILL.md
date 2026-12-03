@@ -1,15 +1,20 @@
 ---
 name: storyboard
-description: Turn any reel script into a storyboard and a shooting plan that makes the shoot easy - 10-14 frames, each a photorealistic still of THE PERSON THEMSELVES (from one photo of them in the room where they film) with the real props, laid out as a comic strip (speech bubbles with the spoken line, story parts, the twist marked), plus a plan grouped by camera setup (front talking to camera, close inserts, top-down, location) with camera / light / sound for each, the order of the day, what is made in the edit instead of filmed, and a tick-off checklist for the shoot day that works on a phone and prints. Works with any image tool the person has (ElevenLabs, fal, ...) and without one (the plan and the strip with placeholders). Use whenever someone has a script, a scenario, a text or an idea ready and wants to plan the filming, e.g. "napravi storyboard", "storyboard za ovaj scenario", "plan snimanja", "plan kadrova", "kako da snimim ovo", "šta mi treba za snimanje", "lista kadrova", "shot list", "make a storyboard", "plan the shoot". The script skill hands its finished scenario here.
+description: Turn any reel script into a storyboard and a shooting plan that makes the shoot easy - 10-14 frames, each a photorealistic still of THE PERSON THEMSELVES (from one photo of them in the room where they film) with the real props, laid out as a comic strip (speech bubbles with the spoken line, story parts, the twist marked), plus a plan grouped by camera setup (front talking to camera, close inserts, top-down, location) with camera / light / sound for each, the order of the day, what is made in the edit instead of filmed, and a tick-off checklist for the shoot day that works on a phone and prints. Works with any image tool the person has (ElevenLabs, fal, ...) and without one (the plan and the strip with placeholders). Use whenever someone has a script, a scenario, a text or an idea ready and wants to plan the filming, e.g. "napravi storyboard", "storyboard za ovaj scenario", "plan snimanja", "plan kadrova", "kako da snimim ovo", "šta mi treba za snimanje", "lista kadrova", "shot list", "make a storyboard", "plan the shoot". Also builds the storyboard of a reel that is ALREADY made, so it reads as the plan made before the shoot (redrawn frames with changed props, the scenario with times), e.g. "napravi storyboard za ovaj gotov reel", "reverzno napravi storyboard", "kako bi izgledao storyboard za ovaj reel". The script skill hands its finished scenario here.
 ---
+
+> `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
+
 
 # Storyboard and shooting plan
 
 The goal is a shoot that goes smoothly: the person sees their reel before
 filming it - themselves, in their own room, with the real objects - and knows
 exactly what to film from each camera position, what to buy or print, and in
-what order. Talk to the person in their language; all labels on the page in
-their language too.
+what order. Talk to the person in their language, but everything on the page
+and in the files is in ENGLISH (user 2026-12-02): labels, story parts, what is
+filmed, props, the shooting plan, the checklist, the lists, the subtitle, the
+PDF.
 
 ## Step 1 - the script and the frames
 
@@ -70,7 +75,9 @@ made stay, the failed ones were not charged) - do only the missing frames:
 1. The reference needs a public URL: their photo via `mcp__fal__upload_file`
    (or `request_upload`), or, if part of the board is done, the URL of a
    finished frame of the same person (it carries face, clothes and room just
-   as well).
+   as well). ElevenLabs result links expire (403) and fal rejects them with
+   `file_download_error`: check the link with `curl -I` first and prefer a
+   `fal.media` URL or an upload.
 2. Model `fal-ai/nano-banana-pro/edit` (`recommend_model` with operation
    `image-edit`, preservation `identity`, aspect 9:16 confirms it; copy the
    endpoint exactly). Input: `prompt`, `image_urls: [<reference>]`,
@@ -95,7 +102,18 @@ their own test photos in later (`"image": "my_photos/03.jpg"`, run again).
 still for a talking-head reel. The same person as in the reference image
 (same face, hair, clothes), same room, same light.` + the shot: framing (ECU
 of the hands, top-down on the table, MCU at eye level...), the exact objects
-and what the hands do, `no readable text`. A location (a kiosk, a shop, a
+and what the hands do, `no readable text`. Close-ups of hands sometimes come
+back with a phone camera app drawn over them (shutter button, PHOTO / VIDEO):
+for ECU frames add `a clean full-bleed photograph, no user interface, no
+camera app overlay` and look at every result.
+
+**The face drifts if frames are made from frames.** Always use the person's
+own photo (or one frame made straight from it) as the reference for every
+frame with a face; a frame made from another generated frame loses the
+likeness a little each time (seen on a real board, 2026-12-03). To fix a finished
+frame, pass two images - the frame first, the person's photo second - and ask
+to keep the first exactly and replace only the face and head with the
+person from the second. A location (a kiosk, a shop, a
 street) keeps the same person and clothes. Newspapers and labels come out as
 gibberish - fine for a storyboard; say so.
 
@@ -132,7 +150,7 @@ mic, same clothes, the script on a second screen).
 
 Write `shots.json` (the full format is at the top of
 `<this skill>/scripts/storyboard.py`): `title`, a short `page_title`,
-`subtitle`, `labels` in the person's language, `shots`, `shoot`, and
+`subtitle`, `labels` (English; the defaults are English), `shots`, `shoot`, and
 optionally `sections_before` (idea, lists) / `sections_after` (props, edit
 notes, sources). Run
 
@@ -155,6 +173,51 @@ Hand it over as a file, or publish it as a claude.ai Artifact
 opens on the phone on the shoot day. Then say in a few lines: number of
 frames and setups, the time it takes, what to buy / print, what the frames
 cost, and anything that is a stand-in or unconfirmed.
+
+## From a finished reel (reverse storyboard)
+
+When the person gives a reel that is already made and asks what its
+storyboard would have looked like (to learn from a reel that did well, or to
+show how such a reel is planned), build the same page backwards. The
+avocado board (`examples/avocado_shots.json`, approved 2026-12-03) is the
+model.
+
+1. **The words with times:** transcribe the reel (ElevenLabs first, then
+   Groq: `python3 $SKILLS/basic/scripts/stt.py reel.mp4 --language
+   en`), then use the `.srt` / word times.
+2. **The beats:** a contact sheet every 2 s (`fps=1/2,scale=180:-1,tile=11x6`)
+   shows every new object, action and insert; scene detection often finds
+   nothing in a reel cut on punch-ins, so look instead. Per-second sheets
+   around the moments you need (`-ss A -to B`, `fps=1,tile=9x2`) give the
+   exact second. Pull one still per beat at full size (10-15 beats).
+3. **Not the reel's own stills:** a storyboard made before the shoot cannot
+   look like the final video. Redraw every still with fal
+   `nano-banana-pro/edit` (one still as `image_urls`, ~$0.15 each): keep the
+   same person, framing, pose and action, and change the details a little -
+   a different shirt in the same colour, another colour / material of the
+   main prop (black stone mortar -> grey marble), another pot, another tool,
+   other food, other produce. Archive photos used as inserts stay as they
+   are (they would be the same in the plan).
+4. **The scenario:** write it from the transcript with the script skill's
+   tags, as if written before the shoot.
+5. **Reads as made BEFORE the reel:** nowhere on the page or in the files
+   say how it was made - no "reverse-engineered", "from the finished reel",
+   "transcribed", "rebuilt from the edit", "as it would have been planned"
+   (subtitle, scenario header, sources, shoot intro, lists). The subtitle
+   only says the frames are AI test shots, a plan, not footage. Grep the
+   page for those words before publishing.
+6. **The plan:** group by camera setup as usual; times come from the real
+   reel; what is in the reel as an insert goes to `post`.
+
+When a reel did well, also give the script skill what was learned: its
+blueprint table ("The proven blueprint") is measured this way.
+
+## Rebuilding a page
+
+`storyboard.py` caches every frame in `frames/NN.jpg` next to `shots.json`
+and rebuilds a frame only when its `image` changes (it records the source in
+`frames/NN.src`). After replacing images, run it again; check one frame of
+the new page or PDF before sending.
 
 ## Rules
 

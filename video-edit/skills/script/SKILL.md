@@ -13,7 +13,10 @@ description: Write the script (scenario) for a talking-head reel or lesson in th
 > read it first - the person's own rules there win over the house rules below.
 
 Talk to the person in their language (often Serbian); write the script in
-the reel's language (English by default for Istok's reels).
+the reel's language (English by default for Istok's reels). Every file and
+page this skill makes - scenario, header lines, tags, props / print list,
+edit notes, storyboard handoff - is in ENGLISH (user 2026-12-02); only the
+chat is in the person's language.
 
 ## The principle (Istok's course + the user, 2026-12-02)
 
@@ -150,6 +153,42 @@ object if possible (the label changes, the poster tears).
 hook, or a turn to the viewer; a prop pays off (the torn ad next to the
 avocado). Never "follow for more". This line is the music's closure point.
 
+### The proven blueprint - the avocado reel, measured second by second
+
+Istok's avocado reel did very well with the audience (user 2026-12-03:
+"publika ga je proglasila vrednim"), so its structure is the template to
+reach for first. 133 s, 355 words (~2.7 words/s), 15 visual beats (a new
+thing to look at every ~9 s), 2 camera setups at one table, only 2
+pictures added in the edit - everything else is real and in the hands.
+Map a new idea onto these slots (the times are where they landed):
+
+| time | slot | in the avocado reel | the rule behind it |
+|---|---|---|---|
+| 0:00 | **Claim + action** | mashing guacamole: "Every avocado in the world was made by one guy, a mailman." | huge known result + tiny odd cause, the body already busy |
+| 0:03 | **Reaction beat** | "Yes." | one word answering the viewer's "wait, what?" |
+| 0:05 | **Proof the viewer can check at home** | "Check the label on any avocado. It says Hass." | a proof in their own kitchen beats any document |
+| 0:08 | **Name -> one archive face** | mailman photo | the character gets a face once; at most 2 pictures on screen in the whole reel |
+| 0:16 | **"Before" contrast** | vintage Fuerte print: not creamy, food for aristocrats | show the world before the change, printed and held |
+| 0:27 | **Plant the payoff prop** | the 1920s "fortune grows on trees" ad, then tossed aside | the motive becomes an object that COMES BACK at the end |
+| 0:38 | **Accident / chance** | "the kids liked the tree, so he left it" + family photo | the small human accident everything hangs on |
+| 0:43 | **Result, back to the viewer** | avocado half: "the ones we eat today" | tie the past to what they eat / use today |
+| 0:52 (40 %) | **Twist 1 + self-asked question** | "every avocado is a clone of that exact tree. But why cloning?" | answer the twist with a question - a free microhook |
+| 0:58-1:33 (25 %) | **Do it for real** | seeds in a pot, "Look, I cut here.", grafting in close-up | the demo: the viewer learns a real skill; each step its own CU |
+| 1:35 | **Rhythm line** | "a clone of a clone of a clone for 100 years" | one repeatable, quotable line |
+| 1:40 | **Second question + gag** | "So did Rudolph Hass get rich?" - avocado held like a phone | a humour beat right before the ending lifts the bird |
+| 1:43 | **The background thread pays off** | the guacamole made since 0:00 is finally eaten on bread | one continuous action across the reel = free visual change |
+| 1:51 | **Your own demo becomes the proof** | "secretly clone thousands more, like I just did" | call back to what the presenter did on camera |
+| 1:58 (90 %) | **Twist 2 + destroy the planted prop** | "$4,000" - tears the ad from 0:27 | the last twist lands on the payoff prop |
+| 2:04 | **Last line echoes the hook** | "...except for the mailman who made it." + still of avocado and torn pieces | ends on the hook's word -> loop and rewatch |
+
+For a new idea, fill every slot before writing words: what is the
+check-at-home proof? which prop is planted early and destroyed at the
+end? what can be done for real for ~30 s? which continuous action runs
+through the whole reel? which two questions does the speaker ask
+themselves? which word of the hook is the last word? A slot that stays
+empty is the first place to look for a stronger visual. The timed
+scenario is `examples/avocado_scenario_timed.md`.
+
 ## Step 5 - the film language per beat
 
 Give every beat its shot and its action (the storyboard skill turns these
@@ -233,7 +272,11 @@ Fix and re-run until it prints OK.
   the camera, instead of pasted on screen?
 - Does every object have its close-up?
 - Does the audience get led one way before the twist?
-- Does a prop pay off at the end?
+- Does a prop pay off at the end - planted in the first third, returning
+  at the last twist?
+- Is there a stretch where something is done for real (a demo), and a
+  continuous action that runs through the reel?
+- Does the last line echo the hook's word?
 - Could this script be made by anyone with stock footage? If yes, it is
   slop - go back to Step 2.
 
