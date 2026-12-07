@@ -8,6 +8,7 @@ shots.json:
   "title": "Barbie was Lilli: storyboard",
   "page_title": "Barbie Was Lilli",            (optional; short <title>, 2-4 words)
   "subtitle": "12 frames · ~99 s",          (optional; English)
+  "aspect": "16:9",                         (optional; 16:9 lesson frames: no crop, wide panels)
   "labels": {"storyboard": "Strip, 12 frames"},   (optional; the page is always in English,
              the defaults are English - only rename a tab or box if needed)
   "shots": [
@@ -44,7 +45,13 @@ Optional, to make ONE review page with everything:
                                    "post": [on-screen material made in the edit], "check": [checklist]}
                                    labels.shoot / labels.post / labels.check name the tab and boxes.
 
-Order of the page: header, the comic strip (the main thing), the shooting plan, the
+  --lifts file.lifts.json            the planned attention curve (Istok's LIFT model), written by the
+                                   script skill's script_check.py; drawn as a graph under the strip:
+                                   story lifts green, visual orange, both white, the attention line and
+                                   the skip line. Taken on its own from <scenario>.lifts.json when
+                                   --scenario is given and that file exists.
+
+Order of the page: header, the comic strip (the main thing), the lift graph, the shooting plan, the
 scenario, then the lists and the prep notes as collapsible boxes.
 
 A shot with no "image" (no image tool) shows its shot type and what is filmed on a blank
@@ -66,12 +73,15 @@ ap.add_argument("--out", default=None)
 ap.add_argument("--scenario", default=None)
 ap.add_argument("--artifact", action="store_true")
 ap.add_argument("--style", choices=["comic", "watercolor"], default="comic")
+ap.add_argument("--lifts", default=None, help="<scenario>.lifts.json from the script skill's script_check.py; "
+                "found on its own next to --scenario")
 a = ap.parse_args()
 src = pathlib.Path(a.shots)
 spec = json.load(open(src, encoding="utf-8"))
 FR = src.parent / "frames"; FR.mkdir(exist_ok=True)
 out = pathlib.Path(a.out) if a.out else src.parent / "storyboard.html"
 L = spec.get("labels", {})
+WIDE = spec.get("aspect") == "16:9"   # 16:9 lesson frames instead of 9:16 reel frames
 needs = L.get("needs", "Needs")
 esc = lambda x: html.escape(str(x))
 
@@ -83,6 +93,7 @@ TAG = {"W": ("w", TAGL["W"]), "T": ("tw", TAGL["T"]), "V": ("v", TAGL["V"]),
 
 def crop(img):
     H, W = img.shape[:2]
+    if WIDE: return img            # "aspect": "16:9" in shots.json (lessons): keep the frame whole
     if W <= H: return img          # already portrait (e.g. a 9:16 photo frame): never crop
     dark = (cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) < 110).astype(np.uint8)
     cols = np.where(dark.sum(0) > H * 0.55)[0]
@@ -210,6 +221,48 @@ def scenario_html(path):
 
 before, after = boxes("sections_before"), boxes("sections_after")
 scen = scenario_html(a.scenario) if a.scenario else ""
+
+def lifts_svg(path):
+    """Istok's LIFT graph: one stick per lift (height = strength), the attention curve, the skip line."""
+    d = json.load(open(path, encoding="utf-8"))
+    dur = max(1.0, float(d.get("duration") or d["curve"][-1][0]))
+    skip = d.get("model", {}).get("skip", .3)
+    W, H, PL, PR, PT, PB = 1000, 250, 34, 12, 14, 30
+    X = lambda t: PL + (W - PL - PR) * min(1, max(0, t / dur))
+    Y = lambda v: PT + (H - PT - PB) * (1 - v)
+    col = {"story": "#3ddc84", "visual": "#ff9a2e", "both": "#ffffff"}
+    g = [f'<rect x="0" y="0" width="{W}" height="{H}" rx="10" fill="#111214"/>']
+    for v in (.25, .5, .75, 1):
+        g.append(f'<line x1="{PL}" x2="{W-PR}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#2a2c31" stroke-width="1"/>')
+    step = 10 if dur <= 120 else 15 if dur <= 200 else 30
+    for t in range(0, int(dur) + 1, step):
+        g.append(f'<text x="{X(t):.1f}" y="{H-10}" fill="#8a8f98" font-size="12" text-anchor="middle">{t//60}:{t%60:02d}</text>')
+    for L_ in d["lifts"]:
+        x = X(L_["t"]); c = col.get(L_["type"], "#ff9a2e")
+        tip = esc(f'{L_["t"]:.1f}s · {L_["type"]} {L_["m"]:.2f} · {L_.get("why","")} · {L_.get("q","")}')
+        g.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(0):.1f}" y2="{Y(L_["m"]):.1f}" stroke="{c}" stroke-width="3" '
+                 f'stroke-linecap="round" opacity=".85"><title>{tip}</title></line>')
+    g.append(f'<line x1="{PL}" x2="{W-PR}" y1="{Y(skip):.1f}" y2="{Y(skip):.1f}" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="{W-PR-4}" y="{Y(skip)-6:.1f}" fill="#ff6b6b" font-size="12" text-anchor="end">skip line {skip}</text>')
+    pts = " ".join(f"{X(t):.1f},{Y(v):.1f}" for t, v in d["curve"])
+    g.append(f'<polyline points="{pts}" fill="none" stroke="#e8e8ea" stroke-width="2.4" stroke-linejoin="round"/>')
+    lt, lv = min(d["curve"], key=lambda c: c[1])
+    g.append(f'<circle cx="{X(lt):.1f}" cy="{Y(lv):.1f}" r="5" fill="#ff4d4d"/>'
+             f'<text x="{X(lt):.1f}" y="{Y(lv)-10:.1f}" fill="#ff8a8a" font-size="12" text-anchor="middle">lowest {lv:.2f}</text>')
+    for v in (0, .5, 1):
+        g.append(f'<text x="{PL-6}" y="{Y(v)+4:.1f}" fill="#8a8f98" font-size="11" text-anchor="end">{v:g}</text>')
+    lf = d["lifts"]; big = [x for x in lf if x["m"] >= .5]
+    n = {k: sum(x["type"] == k for x in lf) for k in col}
+    stats = (f'{len(lf)} lifts ({n["story"]} story · {n["visual"]} visual · {n["both"]} both) · '
+             f'a big lift every {dur/max(1,len(big)):.1f} s · lowest attention {lv:.2f}')
+    key = "".join(f'<span><i style="background:{c}"></i>{esc(k)}</span>' for k, c in col.items())
+    return (f'<div class="liftbox"><div class="lifthead"><b>{esc(L.get("lifts", "Planned attention"))}</b>'
+            f'<span class="liftkey">{key}<span><i style="background:#ff4d4d"></i>skip line</span></span></div>'
+            f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="attention curve">{"".join(g)}</svg>'
+            f'<div class="liftstats">{esc(stats)}</div></div>')
+
+lp = a.lifts or (str(pathlib.Path(a.scenario).with_suffix(".lifts.json")) if a.scenario else None)
+lifts = lifts_svg(lp) if lp and pathlib.Path(lp).exists() else ""
 title = esc(spec.get("title", "Storyboard"))
 ptitle = esc(spec.get("page_title", spec.get("title", "Storyboard")))
 sub = esc(spec.get("subtitle", ""))
@@ -223,6 +276,14 @@ if after: nav.append(("prep", L.get("prep", "Prep")))
 navh = "".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in nav)
 
 CSS_COMIC = '''
+.liftbox{background:#111214;color:#e8e8ea;border-radius:12px;padding:12px 14px 10px;margin:0 0 26px}
+.lifthead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:14px}
+.liftkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#b9bdc4}
+.liftkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.liftbox svg{display:block;width:100%;height:auto}
+.liftstats{font-size:12px;color:#b9bdc4;margin-top:4px}
+@media print{.liftbox{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 :root{--paper:#fbf8f1;--page:#fff;--ink:#141210;--mute:#5d5850;--line:#141210;--dot:rgba(20,18,16,.07);
 --cap:#ffe066;--capink:#141210;--acc:#d6336c;--accink:#fff;--bub:#fff;--bubink:#141210;
 --w:#dff3e4;--wi:#1b6131;--v:#ffe8cc;--vi:#8a4300;--sc:#e3ecff;--sci:#24438f;color-scheme:light}
@@ -310,6 +371,14 @@ MASKS = [_svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 160' pres
 PAPER = _svg("<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/>"
              "<feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")
 CSS_WATER = """
+.liftbox{background:#111214;color:#e8e8ea;border-radius:12px;padding:12px 14px 10px;margin:0 0 26px}
+.lifthead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:14px}
+.liftkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#b9bdc4}
+.liftkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.liftbox svg{display:block;width:100%;height:auto}
+.liftstats{font-size:12px;color:#b9bdc4;margin-top:4px}
+@media print{.liftbox{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 :root{--paper:#fbf7ef;--ink:#2e2925;--mute:#7a7066;--page:rgba(255,253,248,.72);--bub:rgba(255,253,249,.9);--capbg:rgba(255,252,246,.88);
 --rose:#e9a3b0;--ochre:#ebc77f;--sage:#a6cbab;--sky:#a9c8e8;--lav:#c3b3de;--peach:#f2ba98;--wa:.55;
 --wbg:rgba(166,203,171,.42);--wi:#2f5a37;--vbg:rgba(242,186,152,.45);--vi:#7a4520;--scbg:rgba(169,200,232,.5);--sci:#2a4a75;
@@ -428,6 +497,7 @@ background:var(--page);background-image:repeating-linear-gradient(135deg,transpa
 .chips.sp{align-items:center;font-size:12.5px}.chips.sp b{margin-right:2px}
 """
 css = (CSS_WATER if a.style == "watercolor" else CSS_COMIC) + SHOOT_CSS
+if WIDE: css = css.replace("aspect-ratio:9/16", "aspect-ratio:16/9").replace("minmax(min(185px,100%),1fr)", "minmax(min(320px,100%),1fr)").replace(".panels{grid-template-columns:repeat(2,minmax(0,1fr))", ".panels{grid-template-columns:1fr").replace(".panels{grid-template-columns:repeat(4,1fr)!important}", ".panels{grid-template-columns:repeat(2,1fr)!important}").replace(".th{position:relative;display:block;width:58px", ".th{position:relative;display:block;width:110px") + "@page{size:A4 landscape;margin:12mm}"   # print: 2 wide frames a row, landscape
 FONTS = {"comic": "family=Bangers&family=Comic+Neue:wght@400;700",
          "watercolor": "family=Caveat:wght@400;600;700&family=Fraunces:ital,wght@1,400&family=Kalam:wght@400;700"}
 fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -435,7 +505,7 @@ fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 body = f'''<header class="wrap"><h1>{title}</h1><p class="sub">{sub}</p><div class="legend">{legend}</div></header>
 <nav><div class="wrap">{navh}</div></nav>
 <main class="wrap">
-<section class="anchor" id="strip"><h2>{esc(L.get("storyboard", "Storyboard"))}</h2>{strip}</section>
+<section class="anchor" id="strip"><h2>{esc(L.get("storyboard", "Storyboard"))}</h2>{strip}{lifts}</section>
 {f'<section class="anchor" id="shoot"><h2>{esc(L.get("shoot", "Shoot plan"))}</h2>{shoot}</section>' if shoot else ""}
 {f'<section class="anchor" id="scenario">{scen}</section>' if scen else ""}
 {f'<section class="anchor" id="lists"><h2>{esc(L.get("lists", "Lists"))}</h2><div class="cols">{before}</div></section>' if before else ""}

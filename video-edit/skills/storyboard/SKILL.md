@@ -156,11 +156,18 @@ notes, sources). Run
 
     python3 <this skill>/scripts/storyboard.py shots.json --scenario <script>.md
 
-(`--scenario` only for a tagged scenario file). One self-contained page,
+(`--scenario` only for a tagged scenario file). Run the script skill's
+`script_check.py` on the scenario first: it writes `<script>.lifts.json`, and
+the page picks it up on its own (or pass `--lifts <file>`). If the graph
+shows a SKIP stretch, fix the scenario before planning the shoot - a frame
+with an object, a close-up or a question goes there. One self-contained page,
 read top to bottom: the comic strip (thick panels, a yellow caption with the
 number and time, the shot type on the image, the spoken line in a speech
 bubble, the hooks as coloured chips, the twist with a pink border and a
-burst, a yellow caption opening each story part), then the shooting plan
+burst, a yellow caption opening each story part), the **planned attention
+graph** (Istok's LIFT model: a stick per lift - story green, visual orange,
+both white - the attention line, the red skip line and the lowest point;
+hover a stick for what it is), then the shooting plan
 (setup cards with thumbnails linking to the frames, the day, what is made in
 the edit, the checklist with tick boxes that stay ticked on that device),
 then the scenario and the lists. Sticky tabs jump between them; it works on a

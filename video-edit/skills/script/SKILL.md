@@ -1,6 +1,6 @@
 ---
 name: script
-description: Write the script (scenario) for a talking-head reel or lesson in the Istok house style, built FROM the visuals - for every beat of the story first find what can be shown for real (an object in the hands, a printed document / photo / page in a real book / contract, a video shown on a phone or tablet into the camera, a location, doing it for real), what can actually be got (buy, print, borrow, grow, make, go), and the visual proof for every big claim; then the written microhooks and the twist; then the words that connect them, with the film language per beat (wide / close-up / top-down / face punch-in, what the hands do, the scene, the music hit, the real sound) and the watercolour graphics that live inside the shot. The Yellow Bird method from Istok's course: hook in the first sentence with the object in hand, a microhook and something new to look at about every 10 s, a twist, an ending that pays off a prop. Checks the gaps and hands over the scenario, the props / print list and the edit hints, and hands it to the storyboard skill for the frames and the shooting plan. Use whenever the user wants to write a script / scenario / text for a reel or a video, or has a topic, an idea, a story, an article, a post or a book and wants it turned into a reel, e.g. "napiši scenario", "napravi skriptu", "scenario za reel", "imam temu", "imam ideju za video", "pretvori ovu priču u reel", "od ovog posta napravi reel", "nađi mikrohukove", "nađi predmete / rekvizite za video", "vizuelni dokazi", "šta da pokažem u videu", "yellow bird", "write a script", "turn this story into a reel".
+description: Write the script (scenario) for a talking-head reel or lesson in the Istok house style, built FROM the visuals - for every beat of the story first find what can be shown for real (an object in the hands, a printed document / photo / page in a real book / contract, a video shown on a phone or tablet into the camera, a location, doing it for real), what can actually be got (buy, print, borrow, grow, make, go), and the visual proof for every big claim; then the written microhooks and the twist; then the words that connect them, with the film language per beat (wide / close-up / top-down / face punch-in, what the hands do, the scene, the music hit, the real sound) and the watercolour graphics that live inside the shot. The Yellow Bird method from Istok's course: hook in the first sentence with the object in hand, a lift about every 2 s and a big one about every 6 s (Istok's LIFT model, checked as an attention curve), a twist, an ending that pays off a prop. Checks the gaps and hands over the scenario, the props / print list and the edit hints, and hands it to the storyboard skill for the frames and the shooting plan. Use whenever the user wants to write a script / scenario / text for a reel or a video, or has a topic, an idea, a story, an article, a post or a book and wants it turned into a reel, e.g. "napiši scenario", "napravi skriptu", "scenario za reel", "imam temu", "imam ideju za video", "pretvori ovu priču u reel", "od ovog posta napravi reel", "nađi mikrohukove", "nađi predmete / rekvizite za video", "vizuelni dokazi", "šta da pokažem u videu", "yellow bird", "write a script", "turn this story into a reel".
 ---
 
 > `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
@@ -40,8 +40,27 @@ planned in the scenario:
 **The yellow bird of attention:** attention falls all the time (gravity =
 boredom); below the red line the viewer skips. The hook throws the bird
 high; every microhook - a turn in the story OR a surprise on screen -
-pushes it back up. About **one every 10 s** (5-15). Every change from wide
-to close-up pushes it a little too.
+pushes it back up. Every change from wide to close-up pushes it a little too.
+
+**LIFTS - the words of Istok's attention model** (course page "How Attention
+Works: The LIFT"; his own marking of the avocado reel is in
+`examples/avocado_lifts.json`):
+- **Lift** - any moment that pushes attention back up. A **story lift** is
+  surprising to HEAR (a twist, an open question, a number, the stakes); a
+  **visual lift** is surprising to SEE (an object in the hand, a close-up, a
+  poster, a cut). **Both** at once is the strongest.
+- **Skip line** - the level (0.3) under which the viewer scrolls away.
+- Strength 0..1, as Istok marked them: close -> wide .18, punch-in .25,
+  close-up .3, action on screen .3, concrete number .33, stakes .4, open
+  question .47, real object in hand .54, twist .55, historical image .55,
+  twist + image .65, tearing / doing it for real .65, printed poster
+  close-up .7, big reveal + punch-in .75, real grafting / final payoff .8,
+  big twist .95.
+
+**The proven rhythm** (avocado reel, 133 s, 66 lifts): some lift about
+**every 2 s**, a **big lift (>= .5) about every 6 s**, never more than
+**~16 s** between big lifts, attention never under **0.38**. The old "one
+every 10 s" is the floor, not the target.
 
 ## Step 0 - the topic passes two tests
 
@@ -143,8 +162,8 @@ the whole claim, concrete, a small odd cause and a huge known result:
 **Body:** short spoken sentences, "you", names, years, numbers. House
 connectives: "You see," "Look," "Now," "So," "Then," "But why?". A term
 named once and explained ("This is called grafting, AKA plant cloning.").
-Something new to look at at least every ~10 s; no long stretch of only
-talking head.
+Something new to look at every few seconds and a big lift about every 6 s
+(see LIFTS above); no long stretch of only talking head.
 
 **The twist:** set up the belief, a beat of silence, then turn - with an
 object if possible (the label changes, the poster tears).
@@ -262,7 +281,17 @@ microhook, every stretch over 12 s with nothing new to look at, and warns
 when there is no object in the first 3 s, no twist, no proof, or more
 pictures added in the edit than real things. It writes
 `<topic>_scenario.spoken.txt` (only the words, one sentence per line).
-Fix and re-run until it prints OK.
+
+It also turns every tag, question and number into a LIFT with Istok's
+strength, adds the edit's own wide <-> face cut every 3 s where nothing is
+named, and runs his attention curve (start .9, fades with tau 9 s, each lift
+lifts it m of the way up). It prints the lift count, how often a big lift
+comes, the lowest attention, every **SKIP** stretch (under 0.3 - the viewer
+leaves), every **LOW** one (under 0.4) and **SLOW** when big lifts come less
+often than every 8 s, and writes `<topic>_scenario.lifts.json` - the
+storyboard page draws it as a graph. A tag can set its own strength with
+`m=0.8` inside the brackets. Calibrated: the avocado scenario gives 0.38,
+as the reel did. Fix and re-run until it prints OK and no SKIP.
 
 **Not-slop check before sending** - answer each honestly:
 - Is the subject in the hands in the first 3 s?
