@@ -1,6 +1,6 @@
 ---
 name: istok
-description: The whole ISTOK edit in one go - apply EVERY video-edit skill of this package to a raw talking-head recording, in the Istok house style, from the raw take to the delivered reel - cut by script with retakes chosen (basic), zoom (zoom), phrase captions (subtitle), Claude's own plan rendered straight away and the editor opened AFTER the first render for any changes (plan-editor), a title behind the head (title-behind), music that hits the key words and ends on its final chord (music), chapter cards or scrapbook when the video has parts (chapter-cards / scrapbook), an illustrated story when one drawn world fits the topic (illustrated-story), then render, mix, check and deliver. Use it whenever the user says "primeni istok skill", "primeni istok", "istok skill", "uradi istok", "istok montaža", "uradi sve", "odradi ceo video", "apply the istok skill", "apply istok", "do the istok edit", "full edit", or hands over a raw recording (and a script) asking for the complete edit rather than one step.
+description: The whole ISTOK edit in one go - apply EVERY video-edit skill of this package to a raw talking-head recording, in the Istok house style, from the raw take to the delivered reel - cut by script with retakes chosen (basic), zoom (zoom), phrase captions (subtitle), Claude's own plan rendered straight away and the editor opened AFTER the first render for any changes (plan-editor), a title behind the head (title-behind), music that hits the key words and ends on its final chord (music), chapter cards or scrapbook when the video has parts (chapter-cards / scrapbook), an illustrated story when one drawn world fits the topic (illustrated-story), then render, mix, check and deliver. Use it whenever the user says "primeni istok skill", "primeni istok", "istok skill", "uradi istok", "istok montaža", "uradi sve", "odradi ceo video", "apply the istok skill", "apply istok", "do the istok edit", "full edit", or hands over a raw recording (and a script) asking for the complete edit rather than one step; also "otvori edit visualizer", "edit visualizer", "pokaži kako je montirano", "vizualizacija montaže", "open the edit visualizer" (the full-screen show of how the reel was assembled, see "Edit visualizer").
 ---
 
 > `$SKILLS` below is the folder that holds this skill's folder: the parent of the base directory shown when the skill loads (the plugin's `skills/` folder).
@@ -91,6 +91,38 @@ they want there, sends it, and steps 12-15 run again (new version, `_v2`).
 - **Text breaks** where a person would pause (basic, "Line breaks").
 - If a step fails or a tool is missing, stop at that step, say what and
   why, fix it (or ask), and continue - do not drop the step.
+
+## Edit visualizer - show how the reel was put together
+
+A full-screen "editing software" shot of about 8 s for a reel or a demo (the user
+asked for it on the ajvar reel, 2026-12-16; this exact look is approved - keep it,
+flat 2D, no 3D or vortex): two media bins (left / right) with every piece as a
+looping tile, an invisible hand lifts each clip out and glides it onto its track
+of a timeline that builds up (V3 generated / graphics, V2 inserts, V1 a-roll, then
+voice, music, SFX), the PROGRAM monitor above shows each clip as it lands, and the
+finished reel plays at the end with "Montaža gotova". A "↻ Ponovi animaciju"
+button (or R) replays it. Tried and rejected: a real-time 74 s mind-map, a 3D
+vortex, a "train" of clips racing around the screen.
+
+When the user says "otvori edit visualizer" (or wants to show how an edit was made):
+
+1. Write `edit_map.json` in the work folder: `project`, `render` (the final edit
+   WITHOUT captions), `final` (the delivered reel), `music` {name, start},
+   `sfx`, and `pieces` - every non-a-roll piece in OUTPUT seconds with `kind`
+   (ZOOM, CU, BROLL, SCREEN, STUDIO, STILL, FAL, GFX), a short UPPERCASE `label`
+   and `src` (the source file, "file @ 12.8s" for inserts). Take the times from
+   the build / plan files (overlays, inserts, zoom selections, B-roll ranges);
+   the gaps become a-roll automatically. Format in `visualizer/make_visualizer.py`.
+2. `python3 $SKILLS/istok/visualizer/make_visualizer.py edit_map.json visualizer/`
+   (cuts 270x480 and 540x960 loops, the 720p final, the loudness envelope).
+3. Open it full screen: `$SKILLS/istok/visualizer/open_visualizer.sh visualizer/`
+   (a separate Chrome window in kiosk mode, autoplays; `... visualizer/ 6` = 6 s).
+   Never quit the user's main Chrome to reopen it - Cmd+Q in the kiosk window
+   closes only that window.
+4. For a link (demo on another computer): deploy the folder to Vercel,
+   `cd visualizer && vercel deploy --prod --yes --name <project>-edit-visualizer`
+   (in the user's team), and give `https://<project>-edit-visualizer.vercel.app/?auto`.
+   Check the link plays before sending it.
 
 ## Delivering
 
