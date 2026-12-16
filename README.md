@@ -82,6 +82,21 @@ Without a key everything still works, only slower, through local
 | `scrapbook` | TikTok "scrapbook" look around the head: cut-out letters, a paper note, marker doodles that follow the head through zooms |
 | `illustrated-story` | one hand-drawn world told with you: drawn scenes wiped in by leaves, signs that pop on your words, a character flying out of the drawing, an object on your palm that follows your hand |
 
+## Website skill (web-design plugin)
+
+```
+/plugin install web-design@video-edit-skills
+```
+
+Say **"napravi sajt"** / **"make a website"**. Claude will not build anything
+until it has the brief: who you are and your true facts, your own words and
+tone, inspiration (it sends you to Pinterest with exact searches, or finds
+candidates itself and opens a page where you click what you like and what
+you don't), your photos - or scenes of you generated from 3-5 photos, which
+needs an image tool connected (fal or ElevenLabs) - your sign or logo, and
+what visitors should do. It writes `brief.md`, you say OK, then it builds,
+checks on desktop and phone, and publishes on Vercel when you ask.
+
 ## Your own style
 
 The skills follow the Istok house style (summary: `video-edit/skills/basic/STYLE.md`). When

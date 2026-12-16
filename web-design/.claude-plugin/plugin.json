@@ -1,0 +1,9 @@
+{
+  "name": "web-design",
+  "version": "1.0.0",
+  "description": "Build a personal or business website that does not look generic: interviews the person first (facts, their own words, inspiration and art direction, photos or generated scenes of them, sign, goal), refuses to build until the brief is approved, then builds, checks and publishes it",
+  "author": {
+    "name": "vkasapic"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

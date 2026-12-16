@@ -1,12 +1,21 @@
 {
   "name": "video-edit-skills",
-  "owner": { "name": "Istok Media Tool" },
-  "metadata": { "description": "Skills for editing talking-head reels with Claude Code" },
+  "owner": {
+    "name": "Istok Media Tool"
+  },
+  "metadata": {
+    "description": "Skills for editing talking-head reels and building non-generic websites with Claude Code"
+  },
   "plugins": [
     {
       "name": "video-edit",
       "source": "./video-edit",
       "description": "Cut raw takes by script, plan zoom/captions/B-roll in an interactive editor, title behind the head, music, chapter cards"
+    },
+    {
+      "name": "web-design",
+      "source": "./web-design",
+      "description": "Build a personal or business website that does not look generic: interview first (facts, own words, Pinterest inspiration and a like/dislike picker, photos or generated scenes, sign), no build before the brief is approved"
     }
   ]
 }
