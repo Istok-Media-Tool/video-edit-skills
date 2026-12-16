@@ -65,7 +65,9 @@ embedded, so the page is one self-contained file. A WIDE image is cropped to a d
 portrait images (photoreal frames made at 9:16) are never cropped.
 """
 import json, base64, urllib.request, pathlib, html, argparse, re
-import numpy as np, cv2
+import numpy as np, cv2, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import setup_diagram as SD
 
 ap = argparse.ArgumentParser()
 ap.add_argument("shots")
@@ -156,10 +158,10 @@ for i, s in enumerate(spec["shots"], 1):
 strip = f'<div class="row"><div class="panels">{"".join(panels)}</div></div>'
 rows = [1]
 
-def thumb(n):
+def thumb(n, tw=120):
     if not (FR / f"{n:02d}.jpg").exists(): return ""
     im = cv2.imread(str(FR / f"{n:02d}.jpg"))
-    h, w = im.shape[:2]; tw = 120
+    h, w = im.shape[:2]
     im = cv2.resize(im, (tw, int(h * tw / w)), interpolation=cv2.INTER_AREA)
     return base64.b64encode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 72])[1].tobytes()).decode()
 
@@ -173,9 +175,11 @@ def shoot_html(sh):
         dos = "".join(f"<li>{esc(x)}</li>" for x in st.get("do", []))
         props = "".join(f'<span class="chip">{esc(x)}</span>' for x in st.get("props", []))
         pr = f'<div class="chips sp"><b>{esc(needs)}:</b> {props}</div>' if props else ""
+        pl = st.get("plan")
+        vis = SD.setup_visual(pl, thumb(pl.get("frame", (st.get("frames") or [0])[0]), 260)) if pl else ""
         cards.append(f'<article class="setup" id="set{esc(st["id"])}"><div class="sh"><span class="badge">{esc(st["id"])}</span>'
                      f'<h3>{esc(st["name"])}</h3><span class="time">{esc(st.get("time", ""))}</span></div>'
-                     f'<div class="thumbs">{th}</div><dl class="meta">{meta}</dl><ol class="do">{dos}</ol>{pr}</article>')
+                     f'{vis}<div class="thumbs">{th}</div><dl class="meta">{meta}</dl><ol class="do">{dos}</ol>{pr}</article>')
     day = "".join(f'<li><a href="#set{esc(d[0])}" class="badge sm">{esc(d[0])}</a> {esc(d[1])}</li>' for d in sh.get("day", []))
     def lst(k, ttl, ticks=False):
         if not sh.get(k): return ""
@@ -185,7 +189,8 @@ def shoot_html(sh):
         lis = "".join(f"<li>{esc(x)}</li>" for x in sh[k])
         return f'<details class="box" open><summary>{esc(ttl)}<span class="cnt">{len(sh[k])}</span></summary><ul>{lis}</ul></details>'
     dayh = f'<ol class="day">{day}</ol>' if day else ""
-    return (f'<p class="intro">{esc(sh.get("intro", ""))}</p>{dayh}<div class="setups">{"".join(cards)}</div>'
+    basics = SD.basics_html() if sh.get("basics", any(st.get("plan") for st in sh.get("setups", []))) else ""
+    return (f'<p class="intro">{esc(sh.get("intro", ""))}</p>{basics}{dayh}<div class="setups">{"".join(cards)}</div>'
             f'<div class="cols">{lst("post", L.get("post", "In the edit, not filmed"))}{lst("check", L.get("check", "Before the shoot"), True)}</div>')
 
 shoot = shoot_html(spec.get("shoot"))
@@ -496,7 +501,7 @@ background:var(--page);background-image:repeating-linear-gradient(135deg,transpa
 .do{margin:0 0 10px;padding-left:20px;font-size:14px}.do li{margin:4px 0}
 .chips.sp{align-items:center;font-size:12.5px}.chips.sp b{margin-right:2px}
 """
-css = (CSS_WATER if a.style == "watercolor" else CSS_COMIC) + SHOOT_CSS
+css = (CSS_WATER if a.style == "watercolor" else CSS_COMIC) + SHOOT_CSS + SD.CSS
 if WIDE: css = css.replace("aspect-ratio:9/16", "aspect-ratio:16/9").replace("minmax(min(185px,100%),1fr)", "minmax(min(320px,100%),1fr)").replace(".panels{grid-template-columns:repeat(2,minmax(0,1fr))", ".panels{grid-template-columns:1fr").replace(".panels{grid-template-columns:repeat(4,1fr)!important}", ".panels{grid-template-columns:repeat(2,1fr)!important}").replace(".th{position:relative;display:block;width:58px", ".th{position:relative;display:block;width:110px") + "@page{size:A4 landscape;margin:12mm}"   # print: 2 wide frames a row, landscape
 FONTS = {"comic": "family=Bangers&family=Comic+Neue:wght@400;700",
          "watercolor": "family=Caveat:wght@400;600;700&family=Fraunces:ital,wght@1,400&family=Kalam:wght@400;700"}

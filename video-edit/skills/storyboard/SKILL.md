@@ -140,7 +140,29 @@ everything from one camera position before moving it. The usual four:
   same clothes, plus 10 s of the place without the person.
 Drop a setup the script doesn't need. Per setup: `name`, `time`, `frames`,
 `meta` {camera, light, sound}, `do` (numbered steps with the frame number),
-`props`. Then `day` (A first in the best window light, B right after without
+`props`, and **`plan`** - the drawn "how to film it" (user 2026-12-16: assume
+the person knows nothing and films on an iPhone with three cameras).
+
+**`plan` - drawn, not AI:** `scripts/setup_diagram.py` draws, from numbers, a
+bird's-eye floor plan to scale (the person, the seat, the props table, the
+phone on its tripod with the real field of view of the chosen zoom, the
+distance in metres, the COB light bounced off the white wall / ceiling or
+with a softbox, the optional backlight, the monitor) with numbered markers
+and a legend in plain words; the iPhone screen with that setup's frame and
+the zoom button to tap (1x and 0.5x crossed out); and the phone chips (4K,
+back camera, AE/AF lock, lav mic). A top-down setup is drawn from the side
+(arm, height, light without a hand shadow). The page also gets one "How to
+film it: the basics" box (light, step back and zoom, close-ups, monitor,
+hidden mic, phone settings). Keys:
+`{"view": "front"|"insert"|"top"|"location", "seat": "armchair"|"table"|"sofa"|"desk"|"standing",
+"distance": 2.5, "lens": 2, "height": "eye level", "key": "wall"|"ceiling"|"softbox",
+"key_side": "left"|"right", "backlight": true, "projector": false, "monitor": true,
+"mic": "lav", "frame": 3, "notes": [...]}`.
+The numbers follow the course (`references/filming_iphone.md`): front
+2-3x at 2.5-3 m, never under 1.6x; inserts 2-3x at >= 1 m from the hands;
+top-down on an arm ~1 m above the table; key light always one big soft
+source. Use the person's real room when known (where the white wall is,
+which side the window is). Then `day` (A first in the best window light, B right after without
 touching the light, C, then D), `post` (what is made in the edit and NOT
 filmed: archive photos, quote cards, screenshots, each with its time; check
 the rights) and `check` (the day-before list: print, buy, batteries, memory,
@@ -168,8 +190,9 @@ burst, a yellow caption opening each story part), the **planned attention
 graph** (Istok's LIFT model: a stick per lift - story green, visual orange,
 both white - the attention line, the red skip line and the lowest point;
 hover a stick for what it is), then the shooting plan
-(setup cards with thumbnails linking to the frames, the day, what is made in
-the edit, the checklist with tick boxes that stay ticked on that device),
+(the basics box, then setup cards - each with its floor plan, the iPhone
+screen and the legend, thumbnails linking to the frames - the day, what is
+made in the edit, the checklist with tick boxes that stay ticked on that device),
 then the scenario and the lists. Sticky tabs jump between them; it works on a
 phone (two panels a row) and prints cleanly (a print opens every box).
 `--style watercolor` gives a soft watercolour look, only if asked. Look at

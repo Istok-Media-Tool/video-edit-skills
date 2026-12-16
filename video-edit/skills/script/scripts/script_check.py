@@ -12,6 +12,8 @@ direction in square brackets. Tags:
   [G: ...]              a watercolour graphic inside the shot (something new to look at)
   [SHOT: CU|face|top|wide|location]  the camera changes (something new to look at)
   [SOUND: ...]          a real action sound or a music hit (a note, counts as nothing)
+  [REF: ...]            a reference to a series people watch now (series-reference skill;
+                        a story microhook, lift 0.45)
   [You ...] / [...]     any other direction (action, handling, pause)
 Lines starting with '#' are notes, not spoken.
 
@@ -73,9 +75,10 @@ for m in re.finditer(r"\[([^\]]*)\]", text + "[]"):
     elif re.match(r"(?i)^G\s*:", tag): k = "G"
     elif re.match(r"(?i)^SHOT\s*:", tag): k = "C"
     elif re.match(r"(?i)^SOUND\s*:", tag): k = "N"
+    elif re.match(r"(?i)^REF\s*:", tag): k = "R"
     elif tag: k = "A"                     # other direction / action
     if k:
-        events.append((t, k, tag.split(":", 1)[1].strip() if k in "WTVPSGCN" else tag))
+        events.append((t, k, tag.split(":", 1)[1].strip() if k in "WTVPSGCNR" else tag))
     pos = m.end()
 
 total = n_words / a.wps
@@ -83,12 +86,12 @@ flat = re.sub(r"\s+", " ", " ".join(spoken)).strip()
 out = src.with_suffix(".spoken.txt")
 out.write_text("\n".join(s for s in re.split(r"(?<=[.!?])\s+", flat) if s) + "\n", encoding="utf-8")
 
-cnt = {k: sum(e[1] == k for e in events) for k in "WTVPSGCNA"}
+cnt = {k: sum(e[1] == k for e in events) for k in "WTVPSGCNAR"}
 print(f"{n_words} words, about {total:.0f} s at {a.wps} words/s")
-print(f"microhooks: {cnt['W']} written, {cnt['T']} twist, {cnt['V']} in the hands, {cnt['P']} proof"
+print(f"microhooks: {cnt['W']} written, {cnt['T']} twist, {cnt['V']} in the hands, {cnt['P']} proof, {cnt['R']} series ref"
       f" | on screen: {cnt['S']}, graphics: {cnt['G']} | shots: {cnt['C']}, sounds: {cnt['N']}, actions: {cnt['A']}")
 for t, k, d in events:
-    print(f"  {t:6.1f}s  {dict(W='W ',T='T ',V='V ',P='PR',S='SC',G='G ',C='SH',N='SN',A='  ')[k]}  {d[:80]}")
+    print(f"  {t:6.1f}s  {dict(W='W ',T='T ',V='V ',P='PR',S='SC',G='G ',C='SH',N='SN',A='  ',R='RF')[k]}  {d[:80]}")
 
 def gaps(kinds, limit):
     ts = [0.0] + [t for t, k, _ in events if k in kinds] + [total]
@@ -107,7 +110,7 @@ if not cnt["P"]:
     print("NO PROOF - back the big claim with something the viewer can see ([PROOF: printed document / photo / video on a phone into the camera])"); bad = True
 if cnt["S"] > cnt["V"] + cnt["P"]:
     print(f"DIGITAL HEAVY - {cnt['S']} pictures added in the edit vs {cnt['V'] + cnt['P']} real things; print them or show them on a phone into the camera"); bad = True
-for x, y in gaps("WTVP", a.max_gap):
+for x, y in gaps("WTVPR", a.max_gap):
     print(f"GAP {x:.1f}-{y:.1f}s ({y-x:.0f}s) without a microhook - the bird falls here"); bad = True
 for x, y in gaps("VPSGCA", a.max_static):
     print(f"STATIC {x:.1f}-{y:.1f}s ({y-x:.0f}s) with nothing new to look at"); bad = True
@@ -129,6 +132,7 @@ def lift_of(k, d):
         else:                                kind, v, why = "visual", .3, "close-up"
     elif k == "W": kind, v, why = "story", .5, "written microhook"
     elif k == "T": kind, v, why = "story", .75, "twist"
+    elif k == "R": kind, v, why = "story", .45, "series reference"
     elif k == "A": kind, v, why = "visual", .3, "action on screen"
     else: return None
     return kind, float(m.group(1)) if m else v, why

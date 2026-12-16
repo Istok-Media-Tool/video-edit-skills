@@ -273,6 +273,8 @@ Tags (all in `[ ]`, never spoken):
 - `[G: ...]` a watercolour graphic inside the shot
 - `[SHOT: CU | face | top | wide | location]` the camera changes
 - `[SOUND: ...]` a real action sound or a music hit
+- `[REF: Series (Netflix|HBO, season) - element -> point]` a reference to a
+  series people are watching now (see below)
 - `[You ...]` any other action, handling, pause
 
 Run `python3 <this skill>/scripts/script_check.py <topic>_scenario.md`.
@@ -315,6 +317,13 @@ beat; stories with one character and objects do well; the weakest (5.7k)
 was an abstract essay with almost nothing to hold. **Length:** 44-175 s in
 Istok's reels; tight 110-250 words (40-90 s), long up to ~570 if the
 microhooks keep coming. Pace ~2.9 words/s.
+
+**Series reference (optional pass, series-reference skill):** once the
+scenario passes, check whether a series people are watching right now
+(Netflix / HBO, popular by this week's data) would give a beat a better
+metaphor - best where the curve is lowest or an idea has no object. At most
+one, only if it scores high enough; "no reference" is a fine answer. It
+comes as a new scenario version with a `[REF: ...]` tag.
 
 ## Step 7 - storyboard and shooting plan -> the storyboard skill
 
