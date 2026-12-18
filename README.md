@@ -69,10 +69,10 @@ Without a key everything still works, only slower, through local
 
 | Skill | What it does |
 |---|---|
-| `istok` | **the whole edit in one go** - say "apply the istok skill" (or "primeni istok skill") and Claude runs every skill below in order and renders the whole video with its own choices; then the editor opens so you change what you want and it renders again |
+| `istok` | **the whole edit in one go** - say "apply the istok skill" (or "primeni istok skill") and Claude runs every skill below in order and renders the whole video with its own choices; then the editor opens so you change what you want and it renders again; "open the edit visualizer" shows, full screen, how the reel was put together (media bins, clips flying onto a timeline, the finished reel playing) |
 | `script` | writes the script before you film (the Yellow Bird method): researches the story for twists and for unusual objects, props and visual proofs, gives you the lists, then builds a scenario with a microhook about every 10 s, a twist and a props list, and checks the gaps |
 | `series-reference` | adds ONE reference to a series people are watching right now (Netflix's official weekly Top 10, HBO / Max hits checked by search) where the script has room and the show explains the point better - scores every candidate, says "no reference" when nothing is strong enough, writes the line, the tag and a visual with no footage or logos |
-| `storyboard` | plans the shoot from any script: 10-14 frames of YOU (from one photo of you where you film) with the real props, as a comic strip with the spoken line in speech bubbles; a shooting plan grouped by camera setup (front, close inserts, top-down, location) with camera / light / sound and, for every setup, a drawn bird's-eye floor plan to scale (where you sit, the phone on its tripod at 2-3x and how far, the COB light bounced off a white wall) plus the iPhone screen with the zoom button to tap, and a how-to-film basics box; the order of the day and a tick-off checklist that works on the phone and prints. Works with an image tool (ElevenLabs, fal) or without one |
+| `storyboard` | plans the shoot from any script: 10-14 frames of YOU (from one photo of you where you film) with the real props, as a comic strip with the spoken line in speech bubbles; a shooting plan grouped by camera setup (front, close inserts, top-down, location) with camera / light / sound and, for every setup, a cartoon bird's-eye view of the room to scale (you, the phone on its tripod 2-3 m away with the zoom, the COB light pointing into a white wall, the monitor close to you - each one circled) plus the iPhone screen with the zoom button to tap, and a how-to-film basics box; the order of the day and a tick-off checklist that works on the phone and prints. Works with an image tool (ElevenLabs, fal) or without one |
 | `basic` | cuts a raw take by the script (transcription + silence detection), picks the best take of every repeated line, tight pacing, checks every render |
 | `plan-editor` | interactive editor in the browser: zoom by word, caption fixes, B-roll, close-up sliders, takes side by side, title, music places |
 | `zoom` | content-driven punch-in zoom, centred on the face, never cutting off what you show |
@@ -82,6 +82,8 @@ Without a key everything still works, only slower, through local
 | `chapter-cards` | one planned card system for the parts of the video, with a timeline |
 | `scrapbook` | TikTok "scrapbook" look around the head: cut-out letters, a paper note, marker doodles that follow the head through zooms |
 | `illustrated-story` | one hand-drawn world told with you: drawn scenes wiped in by leaves, signs that pop on your words, a character flying out of the drawing, an object on your palm that follows your hand |
+| `room-graphics` | drawn watercolour characters that live in the real room: they walk in through the real door, stand on the floor at the right size, go behind the desk and the speaker, react to your words, walk out - with real steps and small sounds |
+| `akvarel-stil` | the one graphics look for every video: watercolour puppets in the band-painting hand, with the painting code and a reference |
 
 ## Website skill (web-design plugin)
 

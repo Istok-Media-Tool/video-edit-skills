@@ -165,6 +165,13 @@ def thumb(n, tw=120):
     im = cv2.resize(im, (tw, int(h * tw / w)), interpolation=cv2.INTER_AREA)
     return base64.b64encode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 72])[1].tobytes()).decode()
 
+def bts_img(path):
+    """A behind-the-scenes picture of a setup (plan.bts), resized and embedded."""
+    if not path or not (src.parent / path).exists(): return ""
+    im = cv2.imread(str(src.parent / path)); h, w = im.shape[:2]
+    if w > 1100: im = cv2.resize(im, (1100, int(h * 1100 / w)), interpolation=cv2.INTER_AREA)
+    return base64.b64encode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()).decode()
+
 def shoot_html(sh):
     if not sh: return ""
     cards = []
@@ -176,7 +183,7 @@ def shoot_html(sh):
         props = "".join(f'<span class="chip">{esc(x)}</span>' for x in st.get("props", []))
         pr = f'<div class="chips sp"><b>{esc(needs)}:</b> {props}</div>' if props else ""
         pl = st.get("plan")
-        vis = SD.setup_visual(pl, thumb(pl.get("frame", (st.get("frames") or [0])[0]), 260)) if pl else ""
+        vis = SD.setup_visual(pl, thumb(pl.get("frame", (st.get("frames") or [0])[0]), 260), bts_img(pl.get("bts"))) if pl else ""
         cards.append(f'<article class="setup" id="set{esc(st["id"])}"><div class="sh"><span class="badge">{esc(st["id"])}</span>'
                      f'<h3>{esc(st["name"])}</h3><span class="time">{esc(st.get("time", ""))}</span></div>'
                      f'{vis}<div class="thumbs">{th}</div><dl class="meta">{meta}</dl><ol class="do">{dos}</ol>{pr}</article>')

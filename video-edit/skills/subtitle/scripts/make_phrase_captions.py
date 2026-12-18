@@ -28,7 +28,7 @@ timeline.
 Usage:
   make_phrase_captions.py words.json out.ass [--emphasis "key term"]
       [--censor "sex,seks"] [--no-hook] [--no-ellipsis] [--digits] [--size 1080x1920]
-      [--body-y 0.47] [--emphasis-font Impact]
+      [--body-y 0.47] [--emphasis-font "Bebas Neue"]
 """
 import argparse
 import json
@@ -170,7 +170,7 @@ def main():
     # rail - so the body starts at 40% and the hook at 28%.
     ap.add_argument("--body-y", type=float, default=0.40, help="first caption line, fraction of height")
     ap.add_argument("--hook-y", type=float, default=0.28)
-    ap.add_argument("--emphasis-font", default="Impact")
+    ap.add_argument("--emphasis-font", default="Bebas Neue")  # NEVER Impact (user 2026-12-16)
     a = ap.parse_args()
 
     W, H = (int(x) for x in a.size.split("x"))

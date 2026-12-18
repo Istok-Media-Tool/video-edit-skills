@@ -146,6 +146,10 @@ mid, light top). Example: Ideas `_rad/v11_paint/paint_v11.py`.
 
 ## Drawn people standing in the real room (user, 2026-12-01, Distance)
 
+> **Now a skill of its own: `room-graphics`** (2026-12-02). Walking characters, door entrance / exit, per-frame
+> masks, hi-res crops and the real sounds are there, as a phase-by-phase procedure with the working Distance code.
+> Use it for any people / characters inside the filmed room; the notes below are the earlier static-family version.
+
 When the story needs **people** (a family, a crowd, a team) around the
 speaker, they must read as standing on the room's floor, gently alive -
 not stickers floating behind the desk. The user rejected, in order: a

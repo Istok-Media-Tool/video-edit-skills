@@ -18,7 +18,9 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.expanduser("~/.claude/skills")
 DST = os.path.join(HERE, "video-edit", "skills")
-SKILLS = ["istok", "script", "series-reference", "storyboard", "basic", "plan-editor", "zoom", "subtitle", "title-behind", "music", "chapter-cards", "scrapbook", "illustrated-story"]
+SKILLS = ["istok", "script", "series-reference", "storyboard", "basic", "plan-editor", "zoom", "subtitle", "title-behind", "music", "chapter-cards", "scrapbook", "illustrated-story", "room-graphics", "akvarel-stil"]
+# Files with frames of the paid course / other people: never published
+PRIVATE_FILES = ["odobrene_grafike.jpg"]
 # The personal names live in private_map.py, next to this file and never
 # committed (it would publish the very names it removes).
 sys.path.insert(0, HERE)
@@ -34,7 +36,7 @@ def prepare(only=None):
         # publishing only some skills: links into the others (shared scripts) become real files,
         # so a skill never points at a newer file the repo doesn't have yet
         sh("rsync", "-a", *(["--copy-links"] if only else []), "--delete", "--exclude", "__pycache__",
-           "--exclude", ".DS_Store", "--exclude", "examples/", f"{SRC}/{s}/", f"{DST}/{s}/")
+           "--exclude", ".DS_Store", "--exclude", "examples/", *sum((["--exclude", x] for x in PRIVATE_FILES), []), f"{SRC}/{s}/", f"{DST}/{s}/")
     bad = []
     for root, _, files in os.walk(DST):
         for f in files:

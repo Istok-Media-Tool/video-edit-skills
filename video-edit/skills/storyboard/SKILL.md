@@ -158,11 +158,28 @@ hidden mic, phone settings). Keys:
 "distance": 2.5, "lens": 2, "height": "eye level", "key": "wall"|"ceiling"|"softbox",
 "key_side": "left"|"right", "backlight": true, "projector": false, "monitor": true,
 "mic": "lav", "frame": 3, "notes": [...]}`.
-The numbers follow the course (`references/filming_iphone.md`): front
-2-3x at 2.5-3 m, never under 1.6x; inserts 2-3x at >= 1 m from the hands;
+The numbers follow the course (`references/filming_iphone.md`): the phone
+is ALWAYS 2-3 m from the person (user 2026-12-16) - front 2x at ~3 m, never
+under 1.6x; inserts 3x at 2 m from the hands;
 top-down on an arm ~1 m above the table; key light always one big soft
-source. Use the person's real room when known (where the white wall is,
-which side the window is). Then `day` (A first in the best window light, B right after without
+source pointed into a white wall or the ceiling, NEVER at the person. Use
+the person's real room when known (where the white wall is,
+which side the window is).
+
+**The cartoon bird's-eye view (front and insert setups):** `scripts/cartoon_plan.py`
+draws, from the same numbers, a comic-style room seen from above, to scale
+(user 2026-12-16: "grafički prikaz kao kartun" - AI photos could not keep the
+rules, so never use AI pictures for this): back wall, rug, YOU in the armchair
+or at the table, the iPhone on its tripod with the field of view and the big
+metre arrow (3 m wide / 2 m inserts, with the zoom), the COB light on its
+stand ~0.6 m in front of the WHITE WALL pointing INTO it (beam, glow on the
+wall, the soft light coming back to you - never at you), the MONITOR close to
+you where you can see it, the optional backlight. The four key things are
+circled (dashed rings: red you, blue iPhone, yellow COB, green monitor) and
+named in Bangers pills. `setup_diagram.setup_visual` shows it next to the
+iPhone screen for `view` front/insert; top-down keeps the side drawing.
+
+Then `day` (A first in the best window light, B right after without
 touching the light, C, then D), `post` (what is made in the edit and NOT
 filmed: archive photos, quote cards, screenshots, each with its time; check
 the rights) and `check` (the day-before list: print, buy, batteries, memory,

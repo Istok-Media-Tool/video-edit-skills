@@ -12,6 +12,13 @@ description: Add background music to a video so its strongest moments land on th
 > `$SKILLS/basic/STYLE.md`). If `~/.config/video-edit/style.md` exists,
 > read it first - the person's own rules there win over every house rule below.
 
+> **First: does this project already have its music?** Before searching
+> anything, look for the project's own music folder and the music of its
+> earlier videos (e.g. the English mini course: `MINI COURSE/muzika za
+> lekcije/` with `rad/muzika.py` - see the kurs-identitet skill). A series
+> keeps its sound; a new search for a lesson of an existing series is a
+> mistake (Intro 0, 2026-12-08: "katastrofa").
+
 ## Why this skill exists
 
 Claude can't hear music, so everything that matters about it is measured:
@@ -55,6 +62,17 @@ takes them as `--accents accents.json --words words.json --durations ...
 
 `SearchRecordings` with the story's mood and tempo, `filter: {"vocals":
 false}` (and `bpm`, `duration`, `moodSlugs` when they help), 6-8 tracks.
+
+**BLACKLIST - never inspirational music** (the user, 2026-12-08, after
+"Moving Up" on the Intro 0 lessons: "kakva inspirativna muzika... to ubaci
+na black list odmah"). Never search for or offer inspirational /
+motivational / uplifting / corporate / euphoric "success story" tracks,
+whatever the topic (a founder story, $165M, "learn from me" included).
+Don't use those words in the search term, and drop every result whose
+tags include `inspirational`, `motivational`, `uplifting`, `corporate` or
+`euphoric` before mapping or ranking. A high rank score never overrides
+this list - and the user always picks the track by ear (step 6).
+
 Each result gives what the scripts need - write it into `meta.json`:
 
 ```json

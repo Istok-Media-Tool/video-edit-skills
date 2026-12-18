@@ -8,7 +8,7 @@ the light path are exact. The rules come from Istok's mini course (lessons 03 Wh
 A setup in shots.json gets "plan" (all keys optional):
   {"view": "front" | "insert" | "top" | "location",
    "seat": "armchair" | "table" | "sofa" | "desk" | "standing",
-   "distance": 2.5,          metres from the phone to you (insert: to your hands / the object)
+   "distance": 3,            metres from the phone to you: ALWAYS 2-3 m (insert: 2 m to the hands, zoom 3x)
    "lens": 2,                the zoom to tap or dial: 1.6 - 5 (never 1x or 0.5x)
    "height": "eye level",    camera height, in words
    "key": "wall" | "ceiling" | "softbox",   how the one big soft light is made
@@ -18,7 +18,8 @@ A setup in shots.json gets "plan" (all keys optional):
    "monitor": true,          a laptop / screen beside the phone mirroring the iPhone
    "mic": "lav",             lav mic on a cable, colour of the shirt
    "frame": 3,               which storyboard frame to show on the iPhone screen (default: the first)
-   "notes": ["..."]}         short extra tips under the drawing
+   "notes": ["..."],         short extra tips under the drawing
+   "bts": "bts/A.jpg"}       a behind-the-scenes picture of the setup (path next to shots.json), shown on top
 """
 import html, math
 
@@ -86,7 +87,7 @@ def floor_plan(p):
     if view == "top":
         return side_top(p)
     z = float(p.get("lens", 2))
-    d = float(p.get("distance", 2.5 if view != "insert" else 1.2))
+    d = float(p.get("distance", 3.0 if view != "insert" else 2.0))
     seat = p.get("seat", "table" if view == "insert" else "armchair")
     side = p.get("key_side", "left")
     key = p.get("key", "wall")
@@ -263,12 +264,18 @@ def phone_screen(p, thumb_b64):
     return "".join(o)
 
 
-def setup_visual(p, thumb_b64):
+def setup_visual(p, thumb_b64, bts_b64=""):   # bts_b64 kept for old callers, unused
     notes = "".join(f"<li>{esc(n)}</li>" for n in p.get("notes", []))
     mic = p.get("mic", "lav")
     chips = ["4K · 25/30 fps", "back camera", "lock focus + exposure: hold your finger on you"]
     if mic: chips.append("lav mic in the shirt opening")
     ch = "".join(f'<span class="pchip">{esc(c)}</span>' for c in chips)
+    if p.get("view") in ("front", "insert"):
+        from cartoon_plan import cartoon
+        return (f'<div class="howto"><div class="howto-row"><figure class="howto-plan howto-cartoon">{cartoon(p)}'
+                f'<figcaption>Seen from above, to scale. Circled: you, the iPhone, the COB light, the monitor.</figcaption></figure>'
+                f'<figure class="howto-phone">{phone_screen(p, thumb_b64)}<figcaption>What you see on the iPhone</figcaption></figure></div>'
+                f'<div class="pchips">{ch}</div>{f"<ul class=howto-notes>{notes}</ul>" if notes else ""}</div>')
     svg, legend = floor_plan(p)
     leg = "".join(f'<li><span class="mk">{i}</span>{esc(t)}</li>' for i, t in enumerate(legend, 1))
     cap = "Seen from the side" if p.get("view") == "top" else "Seen from above · drawn to scale"
@@ -306,7 +313,7 @@ def _mini_lens():
     # good: 2-3x far
     o.append(_person(180, 30) + _phone_tripod(180, 128))
     o.append(f'<path d="M180,128 L162,12 L198,12 z" fill="rgba(47,111,214,.12)" stroke="{CAM}" stroke-dasharray="4 3"/>')
-    o.append(_t(180, 72, "2-3×", 11, 800, fill=CAM) + _t(180, 84, "2.5-3 m", 10, 800, fill=CAM))
+    o.append(_t(180, 72, "2-3×", 11, 800, fill=CAM) + _t(180, 84, "2-3 m", 10, 800, fill=CAM))
     o.append(_t(208, 140, "✓", 16, 800, fill="#2e9d57"))
     o.append("</svg>")
     return "".join(o)
@@ -321,7 +328,7 @@ def _mini_close():
          _phone_tripod(120, 120),
          f'<path d="M120,120 L108,34 L132,34 z" fill="rgba(47,111,214,.12)" stroke="{CAM}" stroke-dasharray="4 3"/>',
          f'<line x1="200" y1="44" x2="200" y2="120" stroke="{INK}" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>',
-         _t(196, 86, "≥1 m", 11, 800, "end"), _t(120, 142, "step back and zoom 2-3×", 9.5, 800, fill=CAM), "</svg>"]
+         _t(196, 86, "2 m+", 11, 800, "end"), _t(120, 142, "step back and zoom 2-3×", 9.5, 800, fill=CAM), "</svg>"]
     return "".join(o)
 
 
@@ -363,11 +370,11 @@ BASICS = [
       "Optional later: a backlight behind you (hair, long shadows on the table)."]),
     ("2 · Step back and zoom", _mini_lens,
      ["Never the 1× (default) or the selfie camera for you - hands grow bigger than the head and everything bends.",
-      "Tap 2× (or 3×) and move the phone back 2.5-3 m. At least 1.6×; anything less still bends.",
+      "Tap 2× (or 3×) and move the phone back 2-3 m - about 3 m for the wide shot. At least 1.6×; anything less still bends.",
       "Camera on a tripod at your eye level. It does not move - the stillness is part of the film look."]),
     ("3 · Close-ups the same way", _mini_close,
      ["Everything smaller than ~50 cm is invisible in the wide shot - it needs its own close-up.",
-      "Do NOT bring the phone up to the object: stay at least 1 m away and zoom 2-3×.",
+      "Do NOT bring the phone up to the object: the phone stays 2-3 m away and you zoom 3× (or more).",
       "Film the close-ups after the wide shot, with the same light. The voice from the wide shot stays in the edit.",
       "The face close-up is made in the edit (zoom ≥30%), so film the wide shot in 4K."]),
     ("4 · See yourself while you film", _mini_monitor,
@@ -392,6 +399,7 @@ def basics_html():
 
 
 CSS = """
+.howto-row:has(.howto-cartoon){flex-wrap:wrap}.howto-plan.howto-cartoon{flex:1 1 420px;max-width:640px}.howto-cartoon svg{width:100%;height:auto;display:block}
 .basics{margin-bottom:22px}
 .basics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;padding:14px}
 .basic{background:var(--paper,#fff);border:2px solid var(--line,transparent);padding:10px 12px}
@@ -399,6 +407,7 @@ CSS = """
 .basic ul{margin:0;padding-left:18px;font-size:13px}.basic li{margin:3px 0}
 .basic-fig svg{display:block;width:100%;height:auto;max-height:170px}
 .howto{margin:4px 0 12px}
+.howto-bts{margin:0 0 12px}.howto-bts img{display:block;width:100%;max-width:640px;border:3px solid var(--line,#2e2925)}
 .howto-row{display:flex;gap:12px;align-items:flex-start}
 .howto-plan{flex:1 1 auto;margin:0;min-width:0}
 .howto-phone{flex:0 0 31%;margin:0;max-width:150px}

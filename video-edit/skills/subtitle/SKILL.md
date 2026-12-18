@@ -138,7 +138,7 @@ or `stt.py`'s .json). What it writes:
   dropped, see the punctuation convention below). `--no-ellipsis` turns it
   off.
 - **Emphasis** (style `Emphasis`), ONCE per video, on the main thesis: the
-  term in a huge condensed font (Impact by default, `--emphasis-font`), no
+  term in a huge condensed font (Bebas Neue, size ~132 on 1080x1920; NEVER Impact - the user: "najružniji font u istoriji tipografije", 2026-12-16; Bebas Neue is in ~/Library/Fonts, from github.com/google/fonts ofl/bebasneue; `--emphasis-font`), no
   box, letters revealed one by one while the words are spoken (karaoke
   `\k` with an invisible secondary colour).
 - **Censor**: words in `--censor` get "=" for the first vowel ("s=x").
