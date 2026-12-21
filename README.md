@@ -100,6 +100,21 @@ needs an image tool connected (fal or ElevenLabs) - your sign or logo, and
 what visitors should do. It writes `brief.md`, you say OK, then it builds,
 checks on desktop and phone, and publishes on Vercel when you ask.
 
+## Brand skills (brand plugin)
+
+```
+/plugin install brand@video-edit-skills
+```
+
+Say **"smisli ime za moj brend"** / **"find a name for my brand"**. Claude
+first looks at what every competitor in your field is called and shows where
+they all sound the same, writes ten bad names, asks the naming questions, then
+proposes names across the name types (no abbreviations, no Greek gods, no
+"Best"). The shortlist is shown in context - on a sign, a post, a pack, in a
+sentence - scored in a 1-10 table, and checked for meanings, trademarks,
+domain and handle. With the Istok Studio connector, the chosen name and its
+story are written into your brand.
+
 ## Your own style
 
 The skills follow the Istok house style (summary: `video-edit/skills/basic/STYLE.md`). When
