@@ -27,6 +27,10 @@ they say yes in the chat; what they said themselves is `approved`. Never
 invent facts: customers' sentences, prices, numbers, awards, dates, health
 claims. Where a template needs one, write that the real one goes there.
 
+**Save as you go.** Ask them to open the brand's page next to the chat, and
+write each part into Studio as soon as it is settled, so they watch it grow and
+nothing is lost if the talk stops. Next time, skip what is already there.
+
 ## 0. Read first
 
 1. `list_brands`, then `get_brand_context` and `get_brand` from the
@@ -35,9 +39,13 @@ claims. Where a template needs one, write that the real one goes there.
 2. Look at what the person has: site, Instagram, packaging, photos. Look with
    your eyes, at screenshots.
 3. No name yet: run `brand-name` first. The logo and the idea need it.
-4. Find out the kind of brand, because it decides which photos you need:
-   **personal** (their face, the place they film in), **product** (the
-   product, the pack, the hand that holds it), **person behind a product** (both).
+4. Find out the kind of brand, because it decides which photos you ask for:
+
+| Kind | Photos |
+|---|---|
+| Personal | their face, whole figure, the place they film in, what they wear |
+| Product | the product from several sides, the pack, where and how it is used |
+| Person behind a product | all of that, and the person working with the product |
 
 **New look.** Open with exactly this question:
 
@@ -45,6 +53,9 @@ claims. Where a template needs one, write that the real one goes there.
 
 An idea is saved and gets an honest opinion: what works, what is risky. It
 stays one of the directions; at least one of yours always stands next to it.
+Several ideas: say what is good and what is risky in each, and which fits best.
+Come back to the idea once you know the customer: "At the start you said X. Now
+that I know who buys, I think ...". Never just "great idea".
 
 **Existing look they don't like.** Look first, then ask:
 
@@ -57,8 +68,15 @@ every proposal as before / after. Keep the old identity in `notes` as
 
 ## 1. The core
 
-Ask only what is missing: what it sells, 1-3 groups of customers (who, and
-what they want), where people meet the brand most (shelf, feed, street).
+Ask only what is missing: what it sells and for how much, what makes it
+different, where people meet the brand most (shelf, feed, street), 2-3
+competitors. A general answer ("we are quality") gets a request for one real case.
+
+**Customers, 1-3 groups**: who they are, what bothers them, what they want, what
+stops them from buying, and the words they use for it. People answer "who is
+your ideal customer" badly, but they easily send a screenshot of a message,
+comments, reviews, a voice note or old posts. Ask for that material first and
+read the customer, their words and the real stories out of it.
 
 Then find **the one idea**: a picture, a custom, an object or a movement that
 belongs to this brand and that a competitor could not put on their page. Good
@@ -76,9 +94,11 @@ letters, the symbol, the characters, the names of colours, the regular series.
 
 ## 2. Inspiration
 
-From the person (uploads, a Pinterest board through Apify) or your own search.
-Show 6-9 real pictures and ask which ones pull them. Note **what** they liked:
-colour, letters, light, or nerve. Say it back in one sentence.
+Three sources: pictures the person uploads, their Pinterest board or one pin
+(through Apify, a few cents; without it, through the browser), or your own
+search with words from the core and the customers. Put the pictures on one local
+page where a click means like and a second click means no, then ask **why** for the
+strongest few: colour, letters, light, or nerve. Say it back in one sentence.
 
 A reference shows the direction. Never copy its logo, characters, layout or
 sentences. A private document someone was shown (another company's brand book)
@@ -103,8 +123,7 @@ post in each direction, side by side, with the real name.
 blobs, smooth corporate characters, glass cards, glow, cream paper with an old
 serif and a gold line, a stock photo with a colour over it.
 
-A personal brand picks how the videos look (colour, light, place, graphics).
-The way they are cut stays the way the Istok skills cut them.
+The chosen direction is also the style of the graphics inside the videos.
 
 ## 4. The system
 
@@ -114,7 +133,10 @@ only at the end.
 1. **Logo.** Draw it as vector paths (SVG, letters as outlines, `viewBox`, one
    colour), never with an image model. Hide one thing in it that people like to
    find. The first logo file is the one the page recolours, so upload that SVG
-   first. A personal brand may have only the name set in a font.
+   first. A personal brand may have only the name set in a font. Show it in use
+   (light, dark, on a photo, small), with its clear space and smallest width, and
+   show 4-6 ways it must **not** be used (stretched, recoloured, shadow, outline,
+   rotated, on a busy picture, retyped in another font).
 2. **Symbol and seal** for small places: avatar, icon, lid, sticker. Check the
    symbol at 32 px.
 3. **Colour in pairs.** Each pair is background + letters, one pair per picture.
@@ -125,7 +147,12 @@ only at the end.
 4. **Type.** One font with character for headlines, one calm font for the rest,
    both with the letters of the brand's languages (č ć š ž đ). Contrast comes
    from size and weight: thin and huge next to a heavy logo, or the reverse.
-   Sizes in px on a post 1080 wide: headline, number, copy, small (30 or more).
+   Fixed sizes in px on a post 1080 wide, always the same: headline, number,
+   copy, small (30 or more).
+   **Contrast** has few tricks; pick the 2-3 this brand uses and show each on a
+   post: a huge word next to a tiny one, thin next to heavy, italic serif next to a
+   plain sans, one thing in the accent colour and the rest neutral, one thing
+   alone in a lot of empty space.
 5. **Illustration world**, if the direction has one: 3-5 characters who each
    have a job (one explains, one brings news, one tells the forecast), and one
    pattern. Fix the style in one ready prompt.
@@ -134,7 +161,8 @@ only at the end.
 7. **Motion**: how the logo arrives and leaves, in seconds, and its one sound.
 8. **Icons**: one stroke, one patch of colour, the 6-10 this brand needs.
 9. **In the world**: the 3-5 things this brand really has or will have (pack,
-   bag, van, sign, stand). Never a wall of mockups for show.
+   bag, van, sign, stand). Print (billboard, lightbox, flyer, label) only when
+   the brand needs it. Never a wall of mockups for show.
 
 ### Making pictures
 
@@ -148,7 +176,31 @@ only at the end.
 - For a personal brand, the photos are of the person who uploaded them, in
   their space, with their permission.
 
-## 5. Post templates
+## 5. Videos
+
+The way videos are cut is the same for every brand: the way the Istok skills do
+it. Don't offer editing styles. What the brand decides is how they **look**:
+
+- **the picture**: warm and filmic, clean and bright, or high contrast; daylight or lamps;
+- **the place**, and what is always in the shot;
+- **clothes and props**, in the brand's colours or neutral;
+- **who is in it**: the face of the brand, or only hands and the product;
+- **graphics**, in the direction chosen in step 3.
+
+Show 2-3 looks on **their own photo** of the place or the face, side by side. "Warm,
+filmic" means nothing to people; their own kitchen in three versions does.
+
+Write 4-6 filming rules, each with a picture: what is in the hands, how the
+video starts, how often the picture changes, how it ends. For a brand that already
+films, take them from its best videos, not from your head.
+
+Then make **3-4 frames of future videos** (9:16), with a caption and a graphic in
+place. By default every frame is **this person in the place where they film**, made
+from the photos they uploaded; other people only when the scene needs them.
+A brand without a face: hands, the product and the place. No photo of the place
+yet: ask for it, don't invent a studio. Save them as a chapter.
+
+## 6. Post templates
 
 6-10 kinds of posts this brand will really publish. Cover the three levels, so
 there is a template for every kind of message:
@@ -182,14 +234,17 @@ Name the files `template--<id>.jpg` and `book--<name>.jpg`.
 - Text only on a calm, one-colour area.
 - Captions: no coloured letters, no ALL CAPS, no thick outline, no strong shadow.
 
-## 6. Rules and voice
+## 7. Rules and voice
 
 8-12 rules, each one sentence that can be checked by looking, with one do and
 one don't example. "Be modern" is not a rule. "One pair of colours in one
-picture" is. Add the words the brand uses, the words it never uses, and two
-sentences in its voice next to two that anyone could have written.
+picture" is. Always cover text over a picture and captions.
 
-## 7. Look at it
+For the voice, write the same post in two tones, with the customers' own words,
+and let them pick. Then the words the brand uses, the words it never uses, and
+two sentences in its voice next to two that anyone could have written.
+
+## 8. Look at it
 
 Open every picture at full size, then all templates together, small, like a
 profile grid. Fix before showing:
@@ -204,17 +259,23 @@ with no other context, for **another** product than the one in the example, and
 ask it what it had to guess. If the post comes back wrong, the layout text is wrong.
 Fix the text, not the post.
 
-## 8. Write it into Studio
+Last, the proof that the page works: using only what is in the brand, write one
+reel idea, its first two sentences and one post. If they could belong to any brand
+in the field, say exactly what is missing ("this is general because I have no real
+customer story") and ask for that one thing.
+
+## 9. Write it into Studio
 
 | What | Tool |
 |---|---|
 | idea, look, voice, words, languages | `update_brand` (Serbian and English) |
 | colours and fonts; captions | `set_fonts_colors`, `set_subtitle_style` |
-| logo, sizes, icons, filming | `set_identity` |
-| templates and chapters (symbol, ratio, illustration, photography, motion, applications) | `set_templates` |
+| customers' words, real stories, filming space, look of videos and graphics | `update_brand` (`customer_voice`, `stories`, `space`, `visual_style`) |
+| logo with its use and mistakes, sizes, icons, filming rules | `set_identity` |
+| templates and chapters (symbol, ratio, contrast, illustration, photography, frames of future videos, motion, applications) | `set_templates` |
 | rules with examples | `set_rules` |
-| products, customers | `add_product`, `set_showcase` |
-| logo SVG, font files | `get_upload_link`, part logo / font |
+| products, customers, competitors | `add_product`, `set_showcase`, `add_link` |
+| logo SVG, font files, photos of the face, place and product | `get_upload_link`, part logo / font / face / space / product |
 | all pictures at once | one `get_upload_link`, part visuals, no tag: the file names carry it |
 
 A variable font file has `[wght]` in its name. Write colours one per line,
@@ -222,4 +283,5 @@ A variable font file has `[wght]` in its name. Write colours one per line,
 
 At the end call `get_brand_context` and read it as a stranger would. Then give
 the person the link to the page and ask which proposals they approve. What they
-approve becomes `approved`, the rest stays `proposed`.
+approve becomes `approved`, the rest stays `proposed`. Inspiration pictures belong
+to other people: they never go into posts or onto the brand's page.
