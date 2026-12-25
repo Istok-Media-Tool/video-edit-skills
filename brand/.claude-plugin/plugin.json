@@ -1,6 +1,6 @@
 {
   "name": "brand",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build a brand step by step with Claude Code: first its name (a method, not a list of random ideas), then its identity, written into the brand in Istok Studio",
   "author": {
     "name": "vkasapic"

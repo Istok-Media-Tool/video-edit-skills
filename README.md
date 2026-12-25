@@ -115,6 +115,12 @@ sentence - scored in a 1-10 table, and checked for meanings, trademarks,
 domain and handle. With the Istok Studio connector, the chosen name and its
 story are written into your brand.
 
+Say **"napravi brend identitet"** / **"make a brand identity"**. Claude reads
+what the brand already has, finds one idea nobody else could use, shows 2-3
+directions on your own posts, then builds the logo, colours, type, pictures and
+6-10 post templates. Everything lands on the brand's page in Istok Studio, where
+each template has a button that opens Claude or ChatGPT with a prompt for that post.
+
 ## Your own style
 
 The skills follow the Istok house style (summary: `video-edit/skills/basic/STYLE.md`). When
